@@ -127,6 +127,14 @@ class UserController extends Controller
     
         return redirect()->back()->with('success', 'Item successfully reported.');
     }
+
+    public function showClaimDetails($id)
+    {
+        $claim = Claim::findOrFail($id);                                                                   // Fetch the claim by its ID or fail with a 404 error if not found
+        $item = $claim->item;                                                                              // Fetch the associated item using the relationship
+        $user = $claim->user;                                                                              // Fetch the associated user using the relationship
+        return view('user.sections.claim_details', compact('claim', 'item', 'user'));                     // Pass the claim, item, and user to the view
+    }
 }
 
 
