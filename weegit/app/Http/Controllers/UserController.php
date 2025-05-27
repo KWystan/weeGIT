@@ -40,7 +40,7 @@ class UserController extends Controller
         return view('user.sections.specific_display', compact('item'));
     }
 
-    public function submitClaim($id)
+    public function submitClaim(Request $request, $id)
     {
         $loggeduser = 'digdigan123'; //sample logged in
         $user = User::where('Username', $loggeduser)->first();
@@ -60,8 +60,8 @@ class UserController extends Controller
             'ClaimDate' => $claimDate,
             'ClaimTimestamp' => now(),
             'ClaimStatus' => 'New',
-            'ClaimerName' => null,
-//          'ClaimerMessage' =>  $request->input('message'),
+            'ClaimerName' => $user->FirstName . ' ' . $user->LastName,
+            'Message' =>  $request->input('message'),
         ]);
 
         return view('user.sections.specific_display', compact('item'));
