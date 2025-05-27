@@ -126,7 +126,16 @@ class AdminController extends Controller
     {
         $claim = Claim::findOrFail($id);                                                                   // Find the claim by its ID
         $claim->ClaimStatus = 'In Process';                                                                // Update the status to "In Process"
-        $claim->save();                                                                                    // Save the changes
+        $claim->save();          
+        
+        Message::create([
+            'MessageID' => $this->incrementID(Message::class, 'MessageID'),
+            'UserID' => 'USER00008', // Admin sender (hardcoded for now)
+            'ReceiverUserID' => $claim->UserID,
+            'MessageContent' => "Your claim for item ID {$claim->ItemID} is now being processed.",
+            'TimeStamp' => now(),
+            'ClaimID' => $claim->ClaimID, 
+        ]);
     
         return redirect()->route('admin.claims.show', ['id' => $claim->ClaimID])->with('success', 'Claim status updated to "In Process" successfully.');
     }
@@ -135,7 +144,16 @@ class AdminController extends Controller
     {
         $claim = Claim::findOrFail($id);                                                                    // Find the claim by its ID
         $claim->ClaimStatus = 'Claimed';                                                                    // Update the status to "Claimed"
-        $claim->save();                                                                                     // Save the changes
+        $claim->save();    
+        
+        Message::create([
+            'MessageID' => $this->incrementID(Message::class, 'MessageID'),
+            'UserID' => 'USER00008', // Admin sender (hardcoded for now)
+            'ReceiverUserID' => $claim->UserID,
+            'MessageContent' => "Your claim for item ID {$claim->ItemID} has been marked as Claimed. Please visit the admin office if you haven't received it.",
+            'TimeStamp' => now(),
+            'ClaimID' => $claim->ClaimID, 
+        ]);
     
         return redirect()->route('admin.claims.show', ['id' => $claim->ClaimID])->with('success', 'Claim status updated to "Claimed" successfully.');
     }
@@ -144,7 +162,16 @@ class AdminController extends Controller
     {
         $claim = Claim::findOrFail($id);                                                                     // Find the claim by its ID
         $claim->ClaimStatus = 'Rejected';                                                                    // Update the status to "Rejected"
-        $claim->save();                                                                                      // Save the changes
+        $claim->save();       
+        
+        Message::create([
+            'MessageID' => $this->incrementID(Message::class, 'MessageID'),
+            'UserID' => 'USER00008', // Admin sender (hardcoded for now)
+            'ReceiverUserID' => $claim->UserID,
+            'MessageContent' => "Unfortunately, your claim for item ID {$claim->ItemID} has been rejected. Please contact support for details.",
+            'TimeStamp' => now(),
+            'ClaimID' => $claim->ClaimID, 
+        ]);
     
         return redirect()->route('admin.claims.show', ['id' => $claim->ClaimID])->with('success', 'Claim status updated to "Rejected" successfully.');
     }
@@ -157,18 +184,27 @@ class AdminController extends Controller
 
     public function incrementID($model, $column)
     {
-        $lastRecord = $model::orderBy($column, 'desc')->first();                                            // Get the last record based on the column
+        $prefix = ''; // Initialize prefix as an empty string
+    
+        $lastRecord = $model::orderBy($column, 'desc')->first(); // Get the last record
         if ($lastRecord) {
             $lastID = $lastRecord->$column;
-            preg_match('/^[A-Za-z\-]+/', $lastID, $matches);                                                // Match the prefix (letters and dashes)
-            $prefix = $matches[0] ?? '';                                                                    // Default to an empty string if no prefix is found
+    
+            // Match the prefix (letters and dashes)
+            preg_match('/^[A-Za-z\-]+/', $lastID, $matches);
+            $prefix = $matches[0] ?? '';
+    
+            // Extract the numeric part
             $lastNumber = (int) substr($lastID, strlen($prefix));
             $newNumber = $lastNumber + 1;
         } else {
             $newNumber = 1;
         }
+    
+        // Return combined prefix and new number
         return $prefix . str_pad($newNumber, 4, '0', STR_PAD_LEFT);
     }
+    
 
     public function submitReport(Request $request)
     {

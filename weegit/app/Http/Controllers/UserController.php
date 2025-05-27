@@ -4,6 +4,8 @@ namespace App\Http\Controllers;
 use App\Models\User;
 use App\Models\Item;
 use App\Models\Claim;   
+use App\Models\Message;   
+
 
 use Illuminate\Http\Request;
 
@@ -15,14 +17,21 @@ class UserController extends Controller
         return view('user.sections.dashboard', compact('items'));
     }
 
-     public function inbox()
+    public function inbox()
     {
-        return view('user.sections.inbox');
+        $loggedInUsername = 'bitalac123'; // Simulate logged-in user
+        $user = User::where('Username', $loggedInUsername)->first();
+    
+        $messages = Message::where('ReceiverUserID', $user->UserID)
+                           ->orderBy('TimeStamp', 'desc')
+                           ->get();
+    
+        return view('user.sections.inbox', compact('messages'));
     }
 
     public function claims()
     {
-        $loggedInUser = 'cabalonga123'; // logged in username
+        $loggedInUser = 'bitalac123'; // logged in username
     
         $user = User::where('Username', $loggedInUser)->first();
         $claims = Claim::where('UserID', $user->UserID)->get();
@@ -42,7 +51,7 @@ class UserController extends Controller
 
     public function submitClaim(Request $request, $id)
     {
-        $loggeduser = 'digdigan123'; //sample logged in
+        $loggeduser = 'bitalac123'; //sample logged in
         $user = User::where('Username', $loggeduser)->first();
                                                              
 
@@ -164,6 +173,9 @@ class UserController extends Controller
         $user = $claim->user;                                                                              // Fetch the associated user using the relationship
         return view('user.sections.claim_details', compact('claim', 'item', 'user'));                     // Pass the claim, item, and user to the view
     }
+
+
+    
 }
 
 

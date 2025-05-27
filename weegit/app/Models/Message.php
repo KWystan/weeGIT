@@ -20,6 +20,7 @@ class Message extends Model
         'ReceiverUserID',
         'MessageContent',
         'TimeStamp',
+        'ClaimID',
     ];
 
     // Relationship: sender user
@@ -32,5 +33,10 @@ class Message extends Model
     public function receiver()
     {
         return $this->belongsTo(User::class, 'ReceiverUserID', 'UserID');
+    }
+
+    public function claim()
+    {
+        return $this->belongsTo(Claim::class, 'ClaimID', 'ClaimID');
     }
 }
