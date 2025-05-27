@@ -6,8 +6,8 @@
         <h1>Claim Request</h1>
         <p><strong>Claim ID:</strong> Generating...</p>
         <p><strong>Item ID:</strong> {{ $item->ItemID }}</p>
-        <p><strong>Claim Date:</strong> {{ $now->format('Y-m-d') }}</p> <!-- For date only -->
-        <p><strong>Claim Time:</strong> {{ $now->format('h:i A') }}</p> <!-- For time only -->
+        <p><strong>DateRequested:</strong> {{ $now->format('Y-m-d') }}</p> <!-- For date only -->
+        <p><strong>TimeRequested</strong> {{ $now->format('h:i A') }}</p> <!-- For time only -->
         <p><strong>Claim Status:</strong> In Process</p>
         <div>
                 <label>Claimed By: </label>

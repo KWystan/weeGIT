@@ -98,7 +98,6 @@ class UserController extends Controller
             'area_found' => 'string',
             'date_found' => 'date',
             'description' => 'string',
-            'item_category' => 'required|string',
             'images.*' => 'image|mimes:jpeg,png,jpg,gif|max:2048',
         ]);
 
@@ -147,7 +146,6 @@ class UserController extends Controller
             'FounderName'=> $request->input('found_by'),
             'ItemName'   => $request->input('item_name'),
             'Description'=> $request->input('description') ?? 'NO DESCRIPTION',
-            'Category'   => $request->input('item_category') ?? 'All',
             'Date'       => $request->input('date_found') ?? now()->toDateString(),
             'Location'   => $request->input('area_found') ?? 'West Visayas State University',
             'Status'     => 'Unclaimed',

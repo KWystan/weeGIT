@@ -181,7 +181,6 @@ class AdminController extends Controller
             'date_found' => 'date',
             'description' => 'string',
             //'contact_no' => 'required|string',
-            'item_category' => 'required|string',
             'images.*' => 'image|mimes:jpeg,png,jpg,gif|max:2048',
         ]);
 
@@ -230,7 +229,6 @@ class AdminController extends Controller
             'FounderName'=> $request->input('found_by'),
             'ItemName'   => $request->input('item_name'),
             'Description'=> $request->input('description') ?? 'NO DESCRIPTION',
-            'Category'   => $request->input('item_category') ?? 'All',
             'Date'       => $request->input('date_found') ?? now()->toDateString(),
             'Location'   => $request->input('area_found') ?? 'West Visayas State University',
             'Status'     => 'Unclaimed',

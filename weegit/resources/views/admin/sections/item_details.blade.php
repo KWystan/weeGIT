@@ -8,7 +8,6 @@
     <p><strong>Found By:</strong> {{ $item->FounderName }}</p>
     <p><strong>Date:</strong> {{ $item->Date }}</p>
     <p><strong>Description:</strong> {{ $item->Description }}</p>
-    <p><strong>Category:</strong> {{ $item->Category }}</p>
     <p><strong>Area Found:</strong> {{ $item->Location }}</p>
     <p><strong>Contact Number:</strong> {{ $user ? $user->ContactNumber : 'N/A' }}</p>
     <p><strong>Status:</strong> {{ $item->Status }}</p><br>

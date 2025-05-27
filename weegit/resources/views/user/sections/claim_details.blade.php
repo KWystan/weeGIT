@@ -1,6 +1,7 @@
 @extends('user.user_sidebar')
 
 @section('content')
+<a href="{{ url('/user/claims')}}" class="fas fa-arrow-left  mr-2"> back</a>
     <h1>Claim Request</h1>
     <p><strong>Item ID:</strong> {{ $item->ItemID }}</p>
     <p><strong>Item Type:</strong> {{ $item->Type }}</p>

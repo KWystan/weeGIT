@@ -5,9 +5,9 @@
     <h1>Claim Details</h1>
     <p><strong>ClaimID:</strong> {{ $claim->ClaimID }}</p>
     <p><strong>ItemID:</strong> {{ $item->ItemID }}</p>
-    <p><strong>Claim By:</strong> {{ $claim->ClaimerName }}</p>
-    <p><strong>Claim Date:</strong> {{ $claim->ClaimDate }}</p>
-    <p><strong>Claim Time:</strong> {{ $claim->ClaimTimestamp }}</p>
+    <p><strong>Claim Applicant:</strong> {{ $claim->ClaimerName }}</p>
+    <p><strong>DateRequested:</strong> {{ $claim->ClaimDate }}</p>
+    <p><strong>TimeRequested:</strong> {{ $claim->ClaimTimestamp }}</p>
     <p style="display:inline-block"><strong>Status:</strong> {{ $claim->ClaimStatus }}</p>
     @if($claim->ClaimStatus === 'New')
     <form method="POST" action="{{ route('admin.claims.updateStatusInProcess', ['id' => $claim->ClaimID]) }}" style="display:inline;">
@@ -20,8 +20,7 @@
     <h2>Item Details</h2>
     <p><strong>Item Name:</strong> {{ $item->ItemName }}</p>
     <p><strong>Description:</strong> {{ $item->Description }}</p>
-    <p><strong>Category:</strong> {{ $item->Category }}</p>
-    <p><strong>Date:</strong> {{ $item->Date }}</p>
+    <p><strong>Date Found:</strong> {{ $item->Date }}</p>
     <p><strong>Location:</strong> {{ $item->Location }}</p>
 
     <p style="display:inline-block"><strong>Item Image:</strong></p> <a href="{{ route('admin.items.show', ['id' => $item->ItemID]) }}">View Item Details</a> <br>

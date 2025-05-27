@@ -25,14 +25,6 @@
     <label>Contact No:</label>
     <input type="text" name="contact_no" id="contact_no" placeholder="Contact number"><br>
 
-    <label>Item Category:</label><br>
-    <select name="item_category" id="item_category">
-        <option value="">Category</option>
-        <option value="Electronics">Electronics</option>
-        <option value="Clothing">Clothing</option>
-        <option value="Accessories">Accessories</option>
-    </select><br>
-
     <label>Add Image 1:</label>
     <input type="file" name="images[]" id="image1" accept="image/*">
 

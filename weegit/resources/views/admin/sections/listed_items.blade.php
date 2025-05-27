@@ -6,7 +6,6 @@
         <thead>
             <tr>
                 <th>ItemID</th>
-                <th>Item Category</th>
                 <th>Item Type</th>
                 <th>Date Posted</th>
                 <th>Action</th>
@@ -17,7 +16,6 @@
             @foreach ($items as $item)
                 <tr>
                     <td>{{ $item->ItemID }}</td>
-                    <td>{{ $item->Category }}</td>
                     <td>{{ $item->Type }}</td>
                     <td>{{ $item->Date }}</td>
                     <td>

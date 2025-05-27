@@ -22,7 +22,6 @@ class Item extends Model
         'FounderName',
         'ItemName',
         'Description',
-        'Category',
         'Date',
         'Location',
         'Status',
