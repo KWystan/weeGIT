@@ -270,7 +270,6 @@ class AdminController extends Controller
 
     public function submitClaimReport(Request $request, $id) {
        $newClaimID = $this->incrementID(Claim::class, 'ClaimID');    
-        $claimDate = now()->toDateString(); // You used $now in the view
         $adminUserID = 'USER00008';
     
         // Create the claim
@@ -278,7 +277,7 @@ class AdminController extends Controller
             'ClaimID' => $newClaimID,
             'ItemID' => $id,
             'UserID' => $adminUserID,
-            'ClaimDate' => $claimDate,
+            'ClaimDate' => now()->toDateString(),
             'ClaimTimestamp' => now(),
             'ClaimStatus' => 'Claimed',
             'ClaimerName' => $request->input('claimer_name'),

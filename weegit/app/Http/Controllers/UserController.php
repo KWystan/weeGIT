@@ -8,7 +8,7 @@ use App\Models\Claim;
 use Illuminate\Http\Request;
 
 class UserController extends Controller
-{
+{   
     public function dashboard()
     {
         $items = Item::all();
@@ -22,33 +22,20 @@ class UserController extends Controller
 
     public function claims()
     {
-        $items = Item::all();
-        return view('user.sections.claims', compact('items'));
-
-
+        $loggedInUser = 'cabalonga123'; // logged in username
+    
+        $user = User::where('Username', $loggedInUser)->first();
+        $claims = Claim::where('UserID', $user->UserID)->get();
+        $items = Item::whereIn('ItemID', $claims->pluck('ItemID'))->get();
+    
+        return view('user.sections.claims', compact('claims', 'items'));
     }
-
-
+    
     public function showItemDisplay($id)
     {
         $item = Item::findOrFail($id);
         return view('user.sections.specific_display', compact('item'));
     }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
     public function reports()
     {
