@@ -226,7 +226,8 @@ class AdminController extends Controller
     
         Item::create([
             'ItemID'     => $newItemID,
-            'UserID'     => $request->input('found_by'),
+            'UserID'     => null,
+            'FounderName'=> $request->input('found_by'),
             'ItemName'   => $request->input('item_name'),
             'Description'=> $request->input('description') ?? 'NO DESCRIPTION',
             'Category'   => $request->input('item_category') ?? 'All',
