@@ -52,7 +52,7 @@ class UserController extends Controller
 
     public function reports()
     {
-        return view('user.sections.listItems');                                                // Pass items to the view
+        return view('user.sections.listItems');                                                             // Pass items to the view
     }
 
     public function incrementID($model, $column)
@@ -80,7 +80,6 @@ class UserController extends Controller
             'area_found' => 'string',
             'date_found' => 'date',
             'description' => 'string',
-            //'contact_no' => 'required|string',
             'item_category' => 'required|string',
             'images.*' => 'image|mimes:jpeg,png,jpg,gif|max:2048',
         ]);
