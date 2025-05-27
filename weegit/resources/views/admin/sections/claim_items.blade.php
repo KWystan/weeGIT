@@ -1,6 +1,7 @@
 @extends('admin.admin_sidebar')
 
 @section('content')
+    <a href="{{ url()->previous() }}" class="fas fa-arrow-left  mr-2"> back</a>
     <h1>Items List</h1>
 
     @foreach ($items as $item)

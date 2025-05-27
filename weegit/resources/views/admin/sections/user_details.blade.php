@@ -1,6 +1,7 @@
 @extends('admin.admin_sidebar')
 
 @section('content')
+    <a href="{{ url('/admin/users') }}" class="fas fa-arrow-left mr-2"> back</a>
     <h1>User Details</h1>
     <p><strong>UserID:</strong> {{ $user->UserID }}</p>
     <p><strong>Password:</strong> {{ $user->Password }}</p>

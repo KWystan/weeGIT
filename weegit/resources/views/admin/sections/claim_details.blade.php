@@ -2,6 +2,7 @@
 @extends('admin.admin_sidebar')
 
 @section('content')
+<a href="{{ url('/admin/dashboard') }}" class="fas fa-arrow-left mr-2"> back</a>
     <h1>Claim Details</h1>
     <p><strong>ClaimID:</strong> {{ $claim->ClaimID }}</p>
     <p><strong>ItemID:</strong> {{ $item->ItemID }}</p>

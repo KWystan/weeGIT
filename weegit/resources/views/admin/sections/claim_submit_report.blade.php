@@ -1,6 +1,7 @@
     @extends('admin.admin_sidebar')
 
     @section('content')
+    <a href="{{ url('/admin/reports/claim/items') }}" class="fas fa-arrow-left  mr-2"> back</a>
     <form method="post" action="{{ route('admin.claims.submit', ['id' => $item->ItemID]) }}" enctype="multipart/form-data">
     @csrf
         <h1>Claim Request</h1>

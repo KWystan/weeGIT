@@ -1,6 +1,7 @@
 @extends('admin.admin_sidebar')
 
 @section('content')
+    <a href="{{ url('/admin/dashboard') }}" class="fas fa-arrow-left mr-2"> back</a>
     <h1>Listed Items</h1>
     <table border="1">
         <thead>

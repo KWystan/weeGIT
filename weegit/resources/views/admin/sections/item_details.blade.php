@@ -1,6 +1,7 @@
 @extends('admin.admin_sidebar')
 
 @section('content')
+    <a href="{{ url()->previous() }}" class="fas fa-arrow-left  mr-2"> back</a>
     <h1>Item Details</h1>
     <p><strong>Item ID:</strong> {{ $item->ItemID }}</p>
     <p><strong>Type:</strong> {{ $item->Type }}</p>

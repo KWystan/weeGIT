@@ -1,6 +1,7 @@
 @extends('admin.admin_sidebar')
 
 @section('content')
+    <a href=" {{ route('admin.reports') }} ">Back</a>
     <h1>Claim Request</h1>
     <p><strong>Item ID:</strong> {{ $item->ItemID }}</p>
     <p><strong>Item Type:</strong> {{ $item->Type }}</p>
@@ -19,7 +20,7 @@
 
     <form method="post" action="{{ route('admin.claims.form', ['id' => $item->ItemID]) }}">
     @csrf
-        <button type>Request Claim</button>
+        <button type="submit">Request Claim</button>
     </form>
 
 @endsection
