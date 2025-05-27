@@ -3,7 +3,7 @@
 @section('content')
     <h1>Claim Request</h1>
     <p><strong>Item ID:</strong> {{ $item->ItemID }}</p>
-    <p><strong>TItem ype:</strong> {{ $item->Type }}</p>
+    <p><strong>Item Type:</strong> {{ $item->Type }}</p>
     <p><strong>Item Name:</strong> {{ $item->ItemName }}</p>
     <p><strong>Found By:</strong> {{ $item->FounderName }}</p>
     <p><strong>Date Found:</strong> {{ $item->Date }}</p>

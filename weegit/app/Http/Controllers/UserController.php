@@ -8,7 +8,7 @@ use App\Models\Claim;
 use Illuminate\Http\Request;
 
 class UserController extends Controller
-{
+{   
     public function dashboard()
     {
         $items = Item::where('Status', 'Unclaimed')->get();
@@ -22,13 +22,15 @@ class UserController extends Controller
 
     public function claims()
     {
-        $items = Item::all();
-        return view('user.sections.claims', compact('items'));
-
-
+        $loggedInUser = 'cabalonga123'; // logged in username
+    
+        $user = User::where('Username', $loggedInUser)->first();
+        $claims = Claim::where('UserID', $user->UserID)->get();
+        $items = Item::whereIn('ItemID', $claims->pluck('ItemID'))->get();
+    
+        return view('user.sections.claims', compact('claims', 'items'));
     }
-
-
+    
     public function showItemDisplay($id)
     {
 
@@ -65,21 +67,6 @@ class UserController extends Controller
         return view('user.sections.specific_display', compact('item'));
         
     }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
     public function reports()
     {
@@ -170,6 +157,14 @@ class UserController extends Controller
         ]);
     
         return redirect()->back()->with('success', 'Item successfully reported.');
+    }
+
+    public function showClaimDetails($id)
+    {
+        $claim = Claim::findOrFail($id);                                                                   // Fetch the claim by its ID or fail with a 404 error if not found
+        $item = $claim->item;                                                                              // Fetch the associated item using the relationship
+        $user = $claim->user;                                                                              // Fetch the associated user using the relationship
+        return view('user.sections.claim_details', compact('claim', 'item', 'user'));                     // Pass the claim, item, and user to the view
     }
 }
 
