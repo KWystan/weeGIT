@@ -11,7 +11,7 @@ class UserController extends Controller
 {
     public function dashboard()
     {
-        $items = Item::all();
+        $items = Item::where('Status', 'Unclaimed')->get();
         return view('user.sections.dashboard', compact('items'));
     }
 
@@ -31,8 +31,39 @@ class UserController extends Controller
 
     public function showItemDisplay($id)
     {
+
         $item = Item::findOrFail($id);
+        $itemID = $item->ItemID;
+
         return view('user.sections.specific_display', compact('item'));
+    }
+
+    public function submitClaim($id)
+    {
+        $loggeduser = 'digdigan123'; //sample logged in
+        $user = User::where('Username', $loggeduser)->first();
+                                                             
+
+        $item = Item::findOrFail($id);
+        $itemID = $item->ItemID;
+
+
+        $newClaimID = $this->incrementID(Claim::class, 'ClaimID');
+        $claimDate = now()->toDateString();
+
+        Claim::create([
+            'ClaimID' => $newClaimID,
+            'ItemID' => $id,
+            'UserID' => $user->UserID,
+            'ClaimDate' => $claimDate,
+            'ClaimTimestamp' => now(),
+            'ClaimStatus' => 'New',
+            'ClaimerName' => null,
+//          'ClaimerMessage' =>  $request->input('message'),
+        ]);
+
+        return view('user.sections.specific_display', compact('item'));
+        
     }
 
 

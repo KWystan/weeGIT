@@ -28,9 +28,8 @@
             <div class="nav-links">
                 <a href="{{ route('user.dashboard') }}"><i class="fas fa-th-large"></i> Browse All</a>
                 <a href="{{ route('user.inbox') }}"><i class="fas fa-inbox"></i> Inbox</a>
-                <a href="{{ route('user.listItems') }}"><i class="fas fa-list"></i> List an Items</a>
+                <a href="{{ route('user.listItems') }}"><i class="fas fa-list"></i> List an Item</a>
                 <a href="{{ route('user.claims') }}"><i class="fas fa-clipboard-check"></i> Claims</a>
-                <a href="#"><i class="fas fa-tags"></i> Categories</a>
                 <a href="#"><i class="fas fa-info-circle"></i> About Us</a>
             </div>
         </div>
