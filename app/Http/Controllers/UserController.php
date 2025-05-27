@@ -2,22 +2,151 @@
 
 namespace App\Http\Controllers;
 use App\Models\User;
+use App\Models\Item;
+use App\Models\Claim;   
 
 use Illuminate\Http\Request;
 
 class UserController extends Controller
 {
-    public function adminIndex()
+    public function dashboard()
     {
-        return view('admin.index');
+        $items = Item::all();
+        return view('user.sections.dashboard', compact('items'));
     }
-    
-    public function fetchUser()
-    {
-        // Fetch all users from the database
-        $users = User::all();
 
-        // Pass the data to the view
-        return view('admin.sections.registered_users ', compact('users'));
+     public function inbox()
+    {
+        return view('user.sections.inbox');
+    }
+
+    public function claims()
+    {
+        $items = Item::all();
+        return view('user.sections.claims', compact('items'));
+
+
+    }
+
+
+    public function showItemDisplay($id)
+    {
+        $item = Item::findOrFail($id);
+        return view('user.sections.specific_display', compact('item'));
+    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    public function reports()
+    {
+        return view('user.sections.listItems');
+    }
+
+    public function incrementID($model, $column)
+    {
+        $lastRecord = $model::orderBy($column, 'desc')->first();                                            // Get the last record based on the column
+        if ($lastRecord) {
+            $lastID = $lastRecord->$column;
+            preg_match('/^[A-Za-z\-]+/', $lastID, $matches);                                                // Match the prefix (letters and dashes)
+            $prefix = $matches[0] ?? '';                                                                    // Default to an empty string if no prefix is found
+            $lastNumber = (int) substr($lastID, strlen($prefix));
+            $newNumber = $lastNumber + 1;
+        } else {
+            $newNumber = 1;
+        }
+        return $prefix . str_pad($newNumber, 4, '0', STR_PAD_LEFT);
+    }
+
+    public function submitReport(Request $request)
+    {
+        // Validate fields
+        $request->validate([
+            'found_by' => 'required|string',
+            'item_type' => 'required|string',
+            'item_name' => 'required|string',
+            'area_found' => 'string',
+            'date_found' => 'date',
+            'description' => 'string',
+            //'contact_no' => 'required|string',
+            'item_category' => 'required|string',
+            'images.*' => 'image|mimes:jpeg,png,jpg,gif|max:2048',
+        ]);
+
+        $newItemID = $this->incrementID(Item::class, 'ItemID');
+
+        // Cloudinary setup
+        $cloudName = 'dfdgeumkz';
+        $uploadPreset = 'weegit_images';
+    
+        // Function to upload via cURL
+        function uploadToCloudinary($file, $cloudName, $uploadPreset)
+        {
+            $url = "https://api.cloudinary.com/v1_1/{$cloudName}/image/upload";
+    
+            $postFields = [
+                'file' => new \CURLFile($file->getRealPath()),
+                'upload_preset' => $uploadPreset,
+            ];
+    
+            $ch = curl_init();
+            curl_setopt_array($ch, [
+                CURLOPT_URL => $url,
+                CURLOPT_RETURNTRANSFER => true,
+                CURLOPT_POST => true,
+                CURLOPT_POSTFIELDS => $postFields,
+            ]);
+    
+            $response = curl_exec($ch);
+            if (curl_errno($ch)) {
+                curl_close($ch);
+                return null;
+            }
+    
+            curl_close($ch);
+            $result = json_decode($response, true);
+            return $result['secure_url'] ?? null;
+        }
+    
+        $images = $request->file('images', []);                                                                  // Upload images (if provided)
+        $image1_url = isset($images[0]) ? uploadToCloudinary($images[0], $cloudName, $uploadPreset) : null;
+        $image2_url = isset($images[1]) ? uploadToCloudinary($images[1], $cloudName, $uploadPreset) : null;
+    
+        Item::create([
+            'ItemID'     => $newItemID,
+            'UserID'     => $request->input('found_by'),
+            'ItemName'   => $request->input('item_name'),
+            'Description'=> $request->input('description') ?? 'NO DESCRIPTION',
+            'Category'   => $request->input('item_category') ?? 'All',
+            'Date'       => $request->input('date_found') ?? now()->toDateString(),
+            'Location'   => $request->input('area_found') ?? 'West Visayas State University',
+            'Status'     => 'Unclaimed',
+            'Type'       => $request->input('item_type'),
+            'Image1'     => $image1_url,
+            'Image2'     => $image2_url,
+        ]);
+    
+        return redirect()->back()->with('success', 'Item successfully reported.');
     }
 }
+
+
+
+
+
+
+
+
+

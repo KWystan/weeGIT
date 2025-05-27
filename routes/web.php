@@ -57,3 +57,15 @@ Route::prefix('admin')->group(function () {
     Route::post('/reports/claim/items/{id}/submit', [AdminController::class, 'submitClaimReport'])->name('admin.claims.submit');
     Route::get('/about', [AdminController::class, 'about'])->name('admin.about');
 });
+
+
+Route::prefix('user')->group(function () {
+    Route::get('/dashboard', [UserController::class, 'dashboard'])->name('user.dashboard');
+    Route::get('/inbox', [UserController::class, 'inbox'])->name('user.inbox');
+    Route::get('/claims', [UserController::class, 'claims'])->name('user.claims');
+    Route::get('/dashboard/{id}/display', [UserController::class, 'showItemDisplay'])->name('user.dashboard.display');
+
+
+    Route::get('/reports', [User::class, 'reports'])->name('user.listItems');
+    Route::post('/reports/submit', [User::class, 'submitReport'])->name('user.list.submit');
+});
