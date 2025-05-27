@@ -52,7 +52,7 @@ class UserController extends Controller
 
     public function reports()
     {
-        return view('user.sections.listItems');
+        return view('user.sections.listItems');                                                // Pass items to the view
     }
 
     public function incrementID($model, $column)
@@ -126,7 +126,8 @@ class UserController extends Controller
     
         Item::create([
             'ItemID'     => $newItemID,
-            'UserID'     => $request->input('found_by'),
+            'UserID'     => null,
+            'FounderName'=> $request->input('found_by'),
             'ItemName'   => $request->input('item_name'),
             'Description'=> $request->input('description') ?? 'NO DESCRIPTION',
             'Category'   => $request->input('item_category') ?? 'All',

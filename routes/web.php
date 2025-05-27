@@ -66,6 +66,6 @@ Route::prefix('user')->group(function () {
     Route::get('/dashboard/{id}/display', [UserController::class, 'showItemDisplay'])->name('user.dashboard.display');
 
 
-    Route::get('/reports', [User::class, 'reports'])->name('user.listItems');
-    Route::post('/reports/submit', [User::class, 'submitReport'])->name('user.list.submit');
+    Route::get('/reports', [UserController::class, 'reports'])->name('user.listItems');
+    Route::post('/reports/submit', [UserController::class, 'submitReport'])->name('user.list.submit');
 });

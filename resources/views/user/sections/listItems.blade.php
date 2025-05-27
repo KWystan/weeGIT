@@ -1,9 +1,8 @@
-
 @extends('user.user_sidebar')  
 
 @section('content')
 <form method="POST" action="{{ route('user.list.submit') }}" enctype="multipart/form-data">
-    @crsf
+    @csrf
     <label>Found By:</label>
     <input type="text" name="found_by" id="found_by" placeholder="Fullname" value="USER00001"><br>
 
