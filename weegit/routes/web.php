@@ -64,7 +64,7 @@ Route::prefix('user')->group(function () {
     Route::get('/inbox', [UserController::class, 'inbox'])->name('user.inbox');
     Route::get('/claims', [UserController::class, 'claims'])->name('user.claims');
     Route::get('/dashboard/{id}/display', [UserController::class, 'showItemDisplay'])->name('user.dashboard.display');
-     Route::get('/dashboard/{id}/display/submit', [UserController::class, 'submitClaim'])->name('user.claims.submit');
+    Route::post('/dashboard/{id}/display/submit', [UserController::class, 'submitClaim'])->name('user.claims.submit');
 
 
     Route::get('/reports', [UserController::class, 'reports'])->name('user.listItems');

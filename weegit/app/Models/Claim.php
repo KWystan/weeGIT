@@ -24,6 +24,7 @@ class Claim extends Model
         'ClaimTimestamp',
         'ClaimStatus',
         'ClaimerName',
+        'Message',
     ];
 
     public function item()    // Define the relationship to the Item model
