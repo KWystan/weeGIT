@@ -17,6 +17,7 @@
             <p class="text-gray-600 mt-2">Date: {{ $item->Date }}</p>
            
                 @csrf
+                <p>Proof of Ownership:</p>
                 <textarea type="text" name="message" id="" required class="border border-gray-300 rounded" placeholder="Enter Description"></textarea>
                 <button type="submit">Send Message</button>
             </form>

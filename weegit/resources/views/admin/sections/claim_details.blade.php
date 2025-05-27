@@ -17,6 +17,7 @@
         <button type="submit">Receive Request</button>
     </form>
     @endif
+    <p><strong>Proof of Ownership:</strong>{{ $claim->Message }}</p>
 
     <h2>Item Details</h2>
     <p><strong>Item Name:</strong> {{ $item->ItemName }}</p>
