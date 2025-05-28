@@ -78,7 +78,7 @@
 
         <div class="md:col-span-2 flex justify-end">
             <button type="submit"
-                class="bg-[#0F9E99] hover:bg-[#0d8c89] text-white font-medium px-6 py-2 rounded transition">
+                class="!bg-[#0F9E99] hover:bg-[#0d8c89] text-black font-medium px-6 py-2 rounded transition">
                 Submit Report
             </button>
         </div>
