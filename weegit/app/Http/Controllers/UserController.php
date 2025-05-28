@@ -106,13 +106,13 @@ class UserController extends Controller
     {
         // Validate fields
         $request->validate([
-            'found_by' => 'required|string',
-            'item_type' => 'required|string',
-            'item_name' => 'required|string',
-            'area_found' => 'string',
-            'date_found' => 'date',
-            'description' => 'string',
-            'images.*' => 'image|mimes:jpeg,png,jpg,gif|max:2048',
+            'item_type'    => 'required|string|max:100',
+            'item_name'    => 'required|string|max:255',
+            'area_found'   => 'nullable|string|max:255',
+            'date_found'   => 'nullable|date',
+            'description'  => 'nullable|string|max:1000',
+            'item_category'=> 'nullable|string|max:100',
+            'images.*'     => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
         ]);
 
         $newItemID = $this->generateCustomID('ITM', \App\Models\Item::class, 'ItemID');
@@ -156,10 +156,11 @@ class UserController extends Controller
     
         Item::create([
             'ItemID'     => $newItemID,
-            'UserID'     => auth()->user()->UserID,
-            'FounderName'=> $request->input('found_by'),
+            'FounderUserID'=> auth()->user()->UserID,
+            'FounderName'=> auth()->user()->FirstName . ' ' . auth()->user()->LastName,
             'ItemName'   => $request->input('item_name'),
             'Description'=> $request->input('description') ?? 'NO DESCRIPTION',
+            'Category' => $request->input('item_category'),
             'Date'       => $request->input('date_found') ?? now()->toDateString(),
             'Location'   => $request->input('area_found') ?? 'West Visayas State University',
             'Status'     => 'Unclaimed',

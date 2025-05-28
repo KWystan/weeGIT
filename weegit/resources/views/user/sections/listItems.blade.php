@@ -14,10 +14,6 @@
         
         <div class="space-y-4">
             <div>
-                <label for="found_by" class="block text-teal-700 font-medium">Found By</label>
-                <input type="text" name="found_by" id="found_by" placeholder="Fullname" class="w-full border rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-teal-500">
-            </div>
-            <div>
                 <label for="item_type" class="block text-teal-700 font-medium">Item Type</label>
                 <input type="text" name="item_type" id="item_type" placeholder="Item type" class="w-full border rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-teal-500">
             </div>
@@ -73,7 +69,7 @@
         </div>
 
         <div class="md:col-span-2 flex justify-end">
-            <button type="submit" class="bg-teal-600 hover:bg-teal-700 text-white font-medium px-6 py-2 rounded">
+            <button type="submit" class="bg-teal-600 hover:bg-teal-700 text-black font-medium px-6 py-2 rounded">
                 Submit Report
             </button>
         </div>
