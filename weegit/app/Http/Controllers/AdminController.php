@@ -132,7 +132,7 @@ class AdminController extends Controller
             'MessageID' => $this->incrementID(Message::class, 'MessageID'),
             'UserID' => 'USER00008', // Admin sender (hardcoded for now)
             'ReceiverUserID' => $claim->UserID,
-            'MessageContent' => "Your claim for item ID {$claim->ItemID} is now being processed.",
+            'MessageContent' => "Your claim for item {$claim->item->ItemName} is now being processed.",
             'TimeStamp' => now(),
             'ClaimID' => $claim->ClaimID, 
         ]);
@@ -145,12 +145,18 @@ class AdminController extends Controller
         $claim = Claim::findOrFail($id);                                                                    // Find the claim by its ID
         $claim->ClaimStatus = 'Claimed';                                                                    // Update the status to "Claimed"
         $claim->save();    
+
+        $item = $claim->item; // Using Eloquent relationship
+        if ($item) {
+            $item->Status = 'Claimed'; // Example field update, adjust as needed
+            $item->save();
+        }
         
         Message::create([
             'MessageID' => $this->incrementID(Message::class, 'MessageID'),
             'UserID' => 'USER00008', // Admin sender (hardcoded for now)
             'ReceiverUserID' => $claim->UserID,
-            'MessageContent' => "Your claim for item ID {$claim->ItemID} has been marked as Claimed. Please visit the admin office if you haven't received it.",
+            'MessageContent' => "Your claim for item {$claim->item->ItemName} has been marked as Claimed. Please visit the admin office if you haven't received it.",
             'TimeStamp' => now(),
             'ClaimID' => $claim->ClaimID, 
         ]);
@@ -168,7 +174,7 @@ class AdminController extends Controller
             'MessageID' => $this->incrementID(Message::class, 'MessageID'),
             'UserID' => 'USER00008', // Admin sender (hardcoded for now)
             'ReceiverUserID' => $claim->UserID,
-            'MessageContent' => "Unfortunately, your claim for item ID {$claim->ItemID} has been rejected. Please contact support for details.",
+            'MessageContent' => "Unfortunately, your claim for item {$claim->item->ItemName} has been rejected. Please contact support for details.",
             'TimeStamp' => now(),
             'ClaimID' => $claim->ClaimID, 
         ]);

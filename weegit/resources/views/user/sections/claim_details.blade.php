@@ -9,7 +9,7 @@
     <p><strong>Date Found:</strong> {{ $item->Date }}</p>
     <p><strong>Description:</strong> {{ $item->Description }}</p>
     <p><strong>Area Found:</strong> {{ $item->Location }}</p>
-    <p><strong>Status:</strong> {{ $item->Status }}</p><br>
+    <p><strong>Status:</strong> {{ $claim->ClaimStatus }}</p><br>
 
     <p><strong>Item Image: </strong></p><br>
     <img src="{{ $item->Image1 }}" style="width: 300px; height: auto; border: 1px solid black" alt="">

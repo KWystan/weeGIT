@@ -5,7 +5,7 @@
 <form method="POST" action="{{ route('admin.reports.submit') }}" enctype="multipart/form-data">
     @csrf
     <label>Found By:</label>
-    <input type="text" name="found_by" id="found_by" placeholder="Fullname" value="USER00001"><br>
+    <input type="text" name="found_by" id="found_by" placeholder="Fullname" value="Full Name"><br>
 
     <label>Item Type:</label>
     <input type="text" name="item_type" id="item_type" placeholder="Item type"><br>
