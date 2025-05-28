@@ -11,11 +11,6 @@
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 </head>
 
-<body class="font-fustat">
-    <div class="dashboard-container">
-    <!-- Sidebar -->
-    <div class="sidebar">
-        <div>
 
 <body class="bg-gray-100">
     <div class="dashboard-container flex">
@@ -31,11 +26,6 @@
 
                 <!-- User Info -->
                 <div class="user-info font-semibold mb-6 px-2">
-                   @auth
-            Welcome, {{ auth()->user()->FirstName ?? auth()->user()->Username ?? 'User' }} UserID {{ auth()->user()->UserID ?? auth()->user()->Username ?? 'User' }}
-            @else
-            Welcome, Guest!
-        @endauth
                 </div>
 
                 <!-- Navigation Links -->

@@ -17,17 +17,9 @@
         }
     </style>
     
-=======
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 </head>
 <body>
-<div class="user-info" style="padding: 10px; font-weight: bold; color: black;">
-    @auth
-        Logged in user, {{ auth()->user()->FirstName ?? auth()->user()->Username ?? 'User' }}!
-    @else
-        Welcome, Guest!
-    @endauth
-</div>
     <div class="dashboard-container">
         <!-- Sidebar -->
         <aside class="sidebar">
@@ -35,6 +27,8 @@
                 <i class="fa-solid fa-crown"></i>
                 <h2>ADMIN</h2>
                 <p>localhost.admin</p>
+                <p>Welcome User: {{ auth()->user()->FirstName ?? auth()->user()->Username ?? 'User' }}!
+                </p>
             </div>
             <nav class="nav-links">
                 <a href="{{ route('admin.dashboard') }}"><i class="fa-solid fa-chart-line"></i> Dashboard</a>
