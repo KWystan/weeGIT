@@ -156,7 +156,7 @@ class UserController extends Controller
     
         Item::create([
             'ItemID'     => $newItemID,
-            'UserID'     => $auth()->user()->UserID,
+            'UserID'     => auth()->user()->UserID,
             'FounderName'=> $request->input('found_by'),
             'ItemName'   => $request->input('item_name'),
             'Description'=> $request->input('description') ?? 'NO DESCRIPTION',

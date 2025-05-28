@@ -3,6 +3,9 @@
 
 @section('content')
         <h1 class="text-xl font-bold">Found Items</h1>
+        <div style="margin: 20px 0;">
+                <input type="text" placeholder="Search weeGIT..." style="width: 100%; padding: 10px; border-radius: 20px; border: none;" />
+            </div>
     <section class="cards">
         @foreach ($items as $item)
             <a href="{{ route('user.dashboard.display', ['id' => $item->ItemID]) }}" class="block">
