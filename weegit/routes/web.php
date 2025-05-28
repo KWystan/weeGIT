@@ -6,9 +6,7 @@ use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\AdminController;
-use App\Http\Middleware\CheckUserType;
 use App\Http\Controllers\Auth\AuthController;
-
 
 Route::get('/dashboard', function () {
     return Inertia::render('Dashboard');
@@ -23,13 +21,13 @@ Route::get('/dashboard', function () {
 // Route::get('/signup/step2', function () {return view('signup-step-two');})->name('signup.step2');
 // Route::post('/signup/step2', [AuthController::class, 'handleStepTwo']);
 
-// Route::middleware('auth')->group(function () {
-//     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
-//     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
-//     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
-// });
+Route::middleware('auth')->group(function () {
+    Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
+    Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
+    Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
+});
 
-// require __DIR__.'/auth.php';
+require __DIR__.'/auth.php';
 
 Route::middleware('auth')->prefix('admin')->group(function () {
     Route::get('/dashboard', fn() => auth()->user()->UserType === 'admin' ? app()->make(AdminController::class)->dashboard() : abort(403))->name('admin.dashboard');
@@ -60,7 +58,6 @@ Route::middleware('auth')->prefix('admin')->group(function () {
     Route::get('/logout/admin', fn() => auth()->user()->UserType === 'admin' ? app()->make(AdminController::class)->logout() : abort(403))->name('admin.logout');
     Route::post('/admin/users/{id}/toggle-type', [AdminController::class, 'toggleUserType'])->name('admin.users.toggleType');
 });
-    
 
 
 Route::middleware('auth')->prefix('user')->group(function () {
@@ -70,6 +67,8 @@ Route::middleware('auth')->prefix('user')->group(function () {
     Route::get('/dashboard/{id}/display', [UserController::class, 'showItemDisplay'])->name('user.dashboard.display');
     Route::post('/dashboard/{id}/display/submit', [UserController::class, 'submitClaim'])->name('user.claims.submit');
     Route::get('/aboutus', [function () {return view('user.sections.aboutus');}])->name('user.aboutus');
+
+
     Route::get('/reports', [UserController::class, 'reports'])->name('user.listItems');
     Route::post('/reports/submit', [UserController::class, 'submitReport'])->name('user.list.submit');
     Route::get('/claims/{id}/details', [UserController::class, 'showClaimDetails'])->name('user.claims.details');
@@ -77,6 +76,15 @@ Route::middleware('auth')->prefix('user')->group(function () {
     Route::delete('/claims/{id}/delete', [UserController::class, 'deleteClaim'])->name('user.claims.delete');
     Route::get('/claims/search', [UserController::class, 'search']);
 });
+
+// Route::middleware('web')->group(function () {
+//     Route::get('/login', [AuthController::class, 'showLoginForm'])->name('login');
+//     Route::post('/login', [AuthController::class, 'login'])->name('login.submit');
+//     Route::get('/signup/step1', function () { return view('auth.pages.signup_step_one'); })->name('signup.step1');
+//     Route::post('/signup/step1', [AuthController::class, 'signupStepOne']);
+//     Route::get('/signup/step2', function () { return view('auth.pages.signup_step_two'); })->name('signup.step2');
+//     Route::post('/signup/step2', [AuthController::class, 'signupStepTwo']);
+// });
 
 Route::get('/login', [AuthController::class, 'showLoginForm'])->name('login');
 Route::post('/login', [AuthController::class, 'login'])->name('login.submit');
