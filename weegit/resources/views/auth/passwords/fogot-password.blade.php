@@ -1,4 +1,4 @@
-@extends('layouts.app')
+@extends('loginLayout')
 
 @section('content')
 <div class="min-h-screen flex items-center justify-center py-12">
@@ -26,7 +26,7 @@
         </form>
         @if(session('success'))
         <div class="text-green-600 text-center mt-4">
-            {{ session('success') }}<br> <a href="{{ route('login.form') }}" class="text-teal-700 font-bold hover:underline">Login</a>
+            {{ session('success') }}<br> <a href="{{ route('showLoginForm') }}" class="text-teal-700 font-bold hover:underline">Login</a>
         </div>
         @endif
     </div>

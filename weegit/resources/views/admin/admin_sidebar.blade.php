@@ -17,8 +17,17 @@
         }
     </style>
     
+=======
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 </head>
 <body>
+<div class="user-info" style="padding: 10px; font-weight: bold; color: black;">
+    @auth
+        Logged in user, {{ auth()->user()->FirstName ?? auth()->user()->Username ?? 'User' }}!
+    @else
+        Welcome, Guest!
+    @endauth
+</div>
     <div class="dashboard-container">
         <!-- Sidebar -->
         <aside class="sidebar">
@@ -33,7 +42,7 @@
                 <a href="{{ route('admin.claims') }}"><i class="fa-solid fa-clipboard-check"></i> Claims</a>
                 <a href="{{ route('admin.reports') }}"><i class="fa-solid fa-chart-pie"></i> Reports</a>
             </nav>
-            <a href="#" class="logout"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
+            <a href="{{ route('admin.logout') }}" class="logout"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
         </aside>
 
         <!-- Main Content -->
@@ -41,6 +50,50 @@
             @yield('content')
         </main>
     </div>
+
+    @if (session('success'))
+<script>
+    Swal.fire({
+        title: 'Success!',
+        text: "{{ session('success') }}",
+        icon: 'success',
+        confirmButtonText: 'OK'
+    });
+</script>
+@endif
+
+@if (session('error'))
+<script>
+    Swal.fire({
+        title: 'Error!',
+        text: "{{ session('error') }}",
+        icon: 'error',
+        confirmButtonText: 'OK'
+    });
+</script>
+@endif
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    document.querySelectorAll('.form').forEach(function(form) {
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            Swal.fire({
+                title: 'Are you sure?',
+                text: "You won't be able to undo this!",
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonText: 'YES',
+                cancelButtonText: 'NO',
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    form.submit();
+                }
+            });
+        });
+    });
+});
+</script>
 </body>
 
 </html>

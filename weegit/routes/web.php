@@ -6,16 +6,20 @@ use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\AdminController;
+use App\Http\Controllers\Auth\AuthController;
 
 Route::get('/dashboard', function () {
     return Inertia::render('Dashboard');
 })->middleware(['auth', 'verified'])->name('dashboard');
 
-Route::get('/login', [AuthController::class, 'showLoginForm'])->name('login.form');
-Route::post('/login', [AuthController::class, 'login'])->name('login');
-Route::get('/forgot-password', [AuthController::class, 'showForgotPasswordForm'])->name('password.request');
-Route::post('/forgot-password', [AuthController::class, 'sendResetLink'])->name('password.email');
 
+// Route::post('/login', [AuthController::class, 'login'])->name('login.submit');
+// Route::get('/forgot-password', [AuthController::class, 'showForgotPasswordForm'])->name('password.request');
+// Route::post('/forgot-password', [AuthController::class, 'sendResetLink'])->name('password.email');
+// Route::get('/signup/step1', function () {return view('signup-step-one');})->name('signup.step1');
+// Route::post('/signup/step1', [AuthController::class, 'handleStepOne']);
+// Route::get('/signup/step2', function () {return view('signup-step-two');})->name('signup.step2');
+// Route::post('/signup/step2', [AuthController::class, 'handleStepTwo']);
 
 Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
@@ -25,13 +29,14 @@ Route::middleware('auth')->group(function () {
 
 require __DIR__.'/auth.php';
 
-    Route::prefix('admin')->group(function () {
+Route::middleware('auth')->prefix('admin')->group(function () {
     Route::get('/dashboard', [AdminController::class, 'dashboard'])->name('admin.dashboard');
 
     //users
     Route::get('/users', [AdminController::class, 'FetchAllUsers'])->name('admin.users');
     Route::get('/users/{id}/details', [AdminController::class, 'showUserDetails'])->name('admin.users.show');
     Route::delete('/users/{user}', [AdminController::class, 'deleteUser'])->name('admin.users.delete');
+    Route::post('/users/{id}/toggle-type', [AdminController::class, 'toggleUserType'])->name('admin.users.toggleType');
 
     //Items
     Route::get('/items', [AdminController::class, 'FetchAllItems'])->name('admin.items');
@@ -61,19 +66,39 @@ require __DIR__.'/auth.php';
     Route::get('/reports/claim/items/{id}/report', [AdminController::class, 'showItemReport'])->name('admin.reports.items.show');
     Route::post('/report/claims/items/{id}/report/form', [AdminController::class, 'showClaimReport'])->name('admin.claims.form');
     Route::post('/reports/claim/items/{id}/submit', [AdminController::class, 'submitClaimReport'])->name('admin.claims.submit');
-    Route::get('/about', [AdminController::class, 'about'])->name('admin.about');
+    Route::get('/logout/admin', [AdminController::class, 'logout'])->name('admin.logout')->middleware('auth');
+
 });
 
 
-Route::prefix('user')->group(function () {
+Route::middleware('auth')->prefix('user')->group(function () {
     Route::get('/dashboard', [UserController::class, 'dashboard'])->name('user.dashboard');
     Route::get('/inbox', [UserController::class, 'inbox'])->name('user.inbox');
     Route::get('/claims', [UserController::class, 'claims'])->name('user.claims');
     Route::get('/dashboard/{id}/display', [UserController::class, 'showItemDisplay'])->name('user.dashboard.display');
     Route::post('/dashboard/{id}/display/submit', [UserController::class, 'submitClaim'])->name('user.claims.submit');
+    Route::get('/aboutus', [function () {return view('user.sections.aboutus');}])->name('user.aboutus');
 
 
     Route::get('/reports', [UserController::class, 'reports'])->name('user.listItems');
     Route::post('/reports/submit', [UserController::class, 'submitReport'])->name('user.list.submit');
     Route::get('/claims/{id}/details', [UserController::class, 'showClaimDetails'])->name('user.claims.details');
+    Route::delete('/claims/{id}/delete', [UserController::class, 'deleteClaim'])->name('user.claims.delete');
+    Route::get('/logout/user', [UserController::class, 'logout'])->name('user.logout')->middleware('auth');
 });
+
+// Route::middleware('web')->group(function () {
+//     Route::get('/login', [AuthController::class, 'showLoginForm'])->name('login');
+//     Route::post('/login', [AuthController::class, 'login'])->name('login.submit');
+//     Route::get('/signup/step1', function () { return view('auth.pages.signup_step_one'); })->name('signup.step1');
+//     Route::post('/signup/step1', [AuthController::class, 'signupStepOne']);
+//     Route::get('/signup/step2', function () { return view('auth.pages.signup_step_two'); })->name('signup.step2');
+//     Route::post('/signup/step2', [AuthController::class, 'signupStepTwo']);
+// });
+
+Route::get('/login', [AuthController::class, 'showLoginForm'])->name('login');
+Route::post('/login', [AuthController::class, 'login'])->name('login.submit');
+Route::get('/signup/step1', function () { return view('auth.pages.signup_step_one'); })->name('signup.step1');
+Route::post('/signup/step1', [AuthController::class, 'signupStepOne']);
+Route::get('/signup/step2', function () { return view('auth.pages.signup_step_two'); })->name('signup.step2');
+Route::post('/signup/step2', [AuthController::class, 'signupStepTwo']);

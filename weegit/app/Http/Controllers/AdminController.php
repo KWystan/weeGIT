@@ -5,7 +5,7 @@ use App\Models\User;
 use App\Models\Item;
 use App\Models\Claim;
 use App\Models\Message;
-
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Http\Request;
 
 class AdminController extends Controller
@@ -51,6 +51,21 @@ class AdminController extends Controller
     }
 
     
+    public function toggleUserType($id)
+    {
+        $user = User::findOrFail($id);
+
+        // Toggle between 'admin' and 'user'
+        $user->UserType = $user->UserType === 'admin' ? 'user' : 'admin';
+        $user->save();
+
+        // If the toggled user is the currently logged-in user, set a session flag
+        if (auth()->check() && auth()->user()->UserID === $user->UserID) {
+            session()->put('user_type_changed', true);
+        }
+
+        return redirect()->back()->with('success', 'User type updated successfully!');
+    }
 
     //======================================Items==================================================================================================================
     public function FetchAllItems()
@@ -131,8 +146,8 @@ class AdminController extends Controller
         $claim->save();          
         
         Message::create([
-            'MessageID' => $this->incrementID(Message::class, 'MessageID'),
-            'UserID' => 'USER00008', // Admin sender (hardcoded for now)
+            'MessageID' => $this->generateCustomID('MSG', \App\Models\Message::class, 'MessageID'),
+            'UserID' => auth()->user()->UserID,
             'ReceiverUserID' => $claim->UserID,
             'MessageContent' => "Your claim for item {$claim->item->ItemName} is now being processed.",
             'TimeStamp' => now(),
@@ -155,8 +170,8 @@ class AdminController extends Controller
         }
         
         Message::create([
-            'MessageID' => $this->incrementID(Message::class, 'MessageID'),
-            'UserID' => 'USER00008', // Admin sender (hardcoded for now)
+            'MessageID' => $this->generateCustomID('MSG', \App\Models\Message::class, 'MessageID'),
+            'UserID' => auth()->user()->UserID,
             'ReceiverUserID' => $claim->UserID,
             'MessageContent' => "Your claim for item {$claim->item->ItemName} has been marked as Claimed. Please visit the admin office if you haven't received it.",
             'TimeStamp' => now(),
@@ -173,8 +188,8 @@ class AdminController extends Controller
         $claim->save();       
         
         Message::create([
-            'MessageID' => $this->incrementID(Message::class, 'MessageID'),
-            'UserID' => 'USER00008', // Admin sender (hardcoded for now)
+            'MessageID' => $this->generateCustomID('MSG', \App\Models\Message::class, 'MessageID'),
+            'UserID' => auth()->user()->UserID,
             'ReceiverUserID' => $claim->UserID,
             'MessageContent' => "Unfortunately, your claim for item {$claim->item->ItemName} has been rejected. Please contact support for details.",
             'TimeStamp' => now(),
@@ -190,27 +205,26 @@ class AdminController extends Controller
         return view('admin.sections.reports');
     }
 
-    public function incrementID($model, $column)
+    public function generateCustomID(string $prefix, $model, string $column)
     {
-        $prefix = ''; // Initialize prefix as an empty string
+        // Ensure prefix is uppercase and limited to 3 characters
+        $prefix = strtoupper(substr($prefix, 0, 3));
     
-        $lastRecord = $model::orderBy($column, 'desc')->first(); // Get the last record
-        if ($lastRecord) {
-            $lastID = $lastRecord->$column;
+        do {
+            // Generate 7 random digits
+            $randomDigits = '';
+            for ($i = 0; $i < 7; $i++) {
+                $randomDigits .= random_int(0, 9);
+            }
     
-            // Match the prefix (letters and dashes)
-            preg_match('/^[A-Za-z\-]+/', $lastID, $matches);
-            $prefix = $matches[0] ?? '';
+            $newID = $prefix . $randomDigits;
     
-            // Extract the numeric part
-            $lastNumber = (int) substr($lastID, strlen($prefix));
-            $newNumber = $lastNumber + 1;
-        } else {
-            $newNumber = 1;
-        }
+            // Check if the ID already exists in the specified model column
+            $exists = $model::where($column, $newID)->exists();
     
-        // Return combined prefix and new number
-        return $prefix . str_pad($newNumber, 4, '0', STR_PAD_LEFT);
+        } while ($exists);
+    
+        return $newID;
     }
     
 
@@ -228,7 +242,8 @@ class AdminController extends Controller
             'images.*' => 'image|mimes:jpeg,png,jpg,gif|max:2048',
         ]);
 
-        $newItemID = $this->incrementID(Item::class, 'ItemID');
+        // $newItemID = $this->incrementID(Item::class, 'ItemID', 'ITM');
+        $newItemID = $this->generateCustomID('ITM', \App\Models\Item::class, 'ItemID');
 
         // Cloudinary setup
         $cloudName = 'dfdgeumkz';
@@ -311,8 +326,10 @@ class AdminController extends Controller
     
 
     public function submitClaimReport(Request $request, $id) {
-       $newClaimID = $this->incrementID(Claim::class, 'ClaimID');    
-        $adminUserID = 'USER00008';
+    //    $newClaimID = $this->incrementID(Claim::class, 'ClaimID', 'CLM');    
+        $newClaimID = $this->generateCustomID('CLM', \App\Models\Claim::class, 'ClaimID');
+       $adminUserID = auth()->user()->UserID;
+
     
         // Create the claim
         Claim::create([
@@ -329,6 +346,15 @@ class AdminController extends Controller
         Item::where('ItemID', $id)->update(['Status' => 'Claimed']);
     
         return redirect()->route('admin.claims.show', ['id' => $newClaimID])->with('success', 'Claim submitted successfully.');
+    }
+
+    public function logout()
+    {
+        auth()->logout();
+        session()->invalidate();
+        session()->regenerateToken();
+    
+        return redirect()->route('login');
     }
     
     

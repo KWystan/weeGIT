@@ -1,10 +1,10 @@
-@extends('layouts.app')
+@extends('auth.loginLayout')
 
 @section('content')
 <div class="min-h-screen flex items-center justify-center py-12">
     <div class="w-full max-w-md bg-white rounded-lg shadow-lg p-8">
         <h2 class="text-2xl font-bold text-teal-700 mb-4 text-center">Login</h2>
-        <form method="POST" action="{{ route('login') }}">
+        <form method="POST" action="">
             @csrf
             <div>
                 <label class="block text-teal-700 mb-1">Username</label>
