@@ -50,6 +50,8 @@ class AdminController extends Controller
         return redirect()->route('admin.users')->with('success', 'User deleted successfully.');         // Redirect back with success message
     }
 
+    
+
     //======================================Items==================================================================================================================
     public function FetchAllItems()
     {

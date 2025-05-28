@@ -5,7 +5,11 @@ export default {
       "./resources/**/*.vue",
     ],
     theme: {
-      extend: {},
+      extend: {
+        fontFamily: {
+          freeman: ['Freeman', 'sans-serif'],
+          fustat: ['Fustat', 'sans-serif'],
+        },
+      },
     },
-    plugins: [],
   }
