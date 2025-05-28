@@ -129,7 +129,7 @@ class AdminController extends Controller
         $claim->save();          
         
         Message::create([
-            'MessageID' => $this->incrementID(Message::class, 'MessageID'),
+            'MessageID' => $this->generateCustomID('MSG', \App\Models\Message::class, 'MessageID'),
             'UserID' => auth()->user()->UserID,
             'ReceiverUserID' => $claim->UserID,
             'MessageContent' => "Your claim for item {$claim->item->ItemName} is now being processed.",
@@ -153,7 +153,7 @@ class AdminController extends Controller
         }
         
         Message::create([
-            'MessageID' => $this->incrementID(Message::class, 'MessageID'),
+            'MessageID' => $this->generateCustomID('MSG', \App\Models\Message::class, 'MessageID'),
             'UserID' => auth()->user()->UserID,
             'ReceiverUserID' => $claim->UserID,
             'MessageContent' => "Your claim for item {$claim->item->ItemName} has been marked as Claimed. Please visit the admin office if you haven't received it.",
@@ -171,7 +171,7 @@ class AdminController extends Controller
         $claim->save();       
         
         Message::create([
-            'MessageID' => $this->incrementID(Message::class, 'MessageID'),
+            'MessageID' => $this->generateCustomID('MSG', \App\Models\Message::class, 'MessageID'),
             'UserID' => auth()->user()->UserID,
             'ReceiverUserID' => $claim->UserID,
             'MessageContent' => "Unfortunately, your claim for item {$claim->item->ItemName} has been rejected. Please contact support for details.",
@@ -188,27 +188,26 @@ class AdminController extends Controller
         return view('admin.sections.reports');
     }
 
-    public function incrementID($model, $column)
+    public function generateCustomID(string $prefix, $model, string $column)
     {
-        $prefix = ''; // Initialize prefix as an empty string
+        // Ensure prefix is uppercase and limited to 3 characters
+        $prefix = strtoupper(substr($prefix, 0, 3));
     
-        $lastRecord = $model::orderBy($column, 'desc')->first(); // Get the last record
-        if ($lastRecord) {
-            $lastID = $lastRecord->$column;
+        do {
+            // Generate 7 random digits
+            $randomDigits = '';
+            for ($i = 0; $i < 7; $i++) {
+                $randomDigits .= random_int(0, 9);
+            }
     
-            // Match the prefix (letters and dashes)
-            preg_match('/^[A-Za-z\-]+/', $lastID, $matches);
-            $prefix = $matches[0] ?? '';
+            $newID = $prefix . $randomDigits;
     
-            // Extract the numeric part
-            $lastNumber = (int) substr($lastID, strlen($prefix));
-            $newNumber = $lastNumber + 1;
-        } else {
-            $newNumber = 1;
-        }
+            // Check if the ID already exists in the specified model column
+            $exists = $model::where($column, $newID)->exists();
     
-        // Return combined prefix and new number
-        return $prefix . str_pad($newNumber, 4, '0', STR_PAD_LEFT);
+        } while ($exists);
+    
+        return $newID;
     }
     
 
@@ -226,7 +225,8 @@ class AdminController extends Controller
             'images.*' => 'image|mimes:jpeg,png,jpg,gif|max:2048',
         ]);
 
-        $newItemID = $this->incrementID(Item::class, 'ItemID');
+        // $newItemID = $this->incrementID(Item::class, 'ItemID', 'ITM');
+        $newItemID = $this->generateCustomID('ITM', \App\Models\Item::class, 'ItemID');
 
         // Cloudinary setup
         $cloudName = 'dfdgeumkz';
@@ -309,7 +309,8 @@ class AdminController extends Controller
     
 
     public function submitClaimReport(Request $request, $id) {
-       $newClaimID = $this->incrementID(Claim::class, 'ClaimID');    
+    //    $newClaimID = $this->incrementID(Claim::class, 'ClaimID', 'CLM');    
+        $newClaimID = $this->generateCustomID('CLM', \App\Models\Claim::class, 'ClaimID');
        $adminUserID = auth()->user()->UserID;
 
     

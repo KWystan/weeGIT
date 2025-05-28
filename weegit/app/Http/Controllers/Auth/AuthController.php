@@ -67,6 +67,28 @@ class AuthController extends Controller
         return redirect()->route('signup.step2');
     }
 
+    public function generateCustomID(string $prefix, $model, string $column)
+    {
+        // Ensure prefix is uppercase and limited to 3 characters
+        $prefix = strtoupper(substr($prefix, 0, 3));
+    
+        do {
+            // Generate 7 random digits
+            $randomDigits = '';
+            for ($i = 0; $i < 7; $i++) {
+                $randomDigits .= random_int(0, 9);
+            }
+    
+            $newID = $prefix . $randomDigits;
+    
+            // Check if the ID already exists in the specified model column
+            $exists = $model::where($column, $newID)->exists();
+    
+        } while ($exists);
+    
+        return $newID;
+    }
+
     // Signup Step 2 (AJAX validation + user creation)
     public function signupStepTwo(Request $request)
     {
@@ -83,9 +105,8 @@ class AuthController extends Controller
         }
     
         // Generate unique UserID
-        do {
-            $userId = strtoupper(bin2hex(random_bytes(5)));
-        } while (User::where('UserID', $userId)->exists());
+        $userId = $this->generateCustomID('USR', \App\Models\User::class, 'UserID');
+
     
         User::create([
             'UserID'    => $userId,

@@ -57,7 +57,7 @@ class UserController extends Controller
         $itemID = $item->ItemID;
 
 
-        $newClaimID = $this->incrementID(Claim::class, 'ClaimID');
+        $newClaimID = $this->generateCustomID('CLM', \App\Models\Claim::class, 'ClaimID');
         $claimDate = now()->toDateString();
 
         Claim::create([
@@ -80,19 +80,26 @@ class UserController extends Controller
         return view('user.sections.listItems');                                                             // Pass items to the view
     }
 
-    public function incrementID($model, $column)
+    public function generateCustomID(string $prefix, $model, string $column)
     {
-        $lastRecord = $model::orderBy($column, 'desc')->first();                                            // Get the last record based on the column
-        if ($lastRecord) {
-            $lastID = $lastRecord->$column;
-            preg_match('/^[A-Za-z\-]+/', $lastID, $matches);                                                // Match the prefix (letters and dashes)
-            $prefix = $matches[0] ?? '';                                                                    // Default to an empty string if no prefix is found
-            $lastNumber = (int) substr($lastID, strlen($prefix));
-            $newNumber = $lastNumber + 1;
-        } else {
-            $newNumber = 1;
-        }
-        return $prefix . str_pad($newNumber, 4, '0', STR_PAD_LEFT);
+        // Ensure prefix is uppercase and limited to 3 characters
+        $prefix = strtoupper(substr($prefix, 0, 3));
+    
+        do {
+            // Generate 7 random digits
+            $randomDigits = '';
+            for ($i = 0; $i < 7; $i++) {
+                $randomDigits .= random_int(0, 9);
+            }
+    
+            $newID = $prefix . $randomDigits;
+    
+            // Check if the ID already exists in the specified model column
+            $exists = $model::where($column, $newID)->exists();
+    
+        } while ($exists);
+    
+        return $newID;
     }
 
     public function submitReport(Request $request)
@@ -108,7 +115,7 @@ class UserController extends Controller
             'images.*' => 'image|mimes:jpeg,png,jpg,gif|max:2048',
         ]);
 
-        $newItemID = $this->incrementID(Item::class, 'ItemID');
+        $newItemID = $this->generateCustomID('ITM', \App\Models\Item::class, 'ItemID');
 
         // Cloudinary setup
         $cloudName = 'dfdgeumkz';
@@ -149,7 +156,7 @@ class UserController extends Controller
     
         Item::create([
             'ItemID'     => $newItemID,
-            'UserID'     => null,
+            'UserID'     => $auth()->user()->UserID,
             'FounderName'=> $request->input('found_by'),
             'ItemName'   => $request->input('item_name'),
             'Description'=> $request->input('description') ?? 'NO DESCRIPTION',
