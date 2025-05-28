@@ -23,8 +23,6 @@
             </form>
            
         </div>
-
-
-        
+           
     </section>
 @endsection

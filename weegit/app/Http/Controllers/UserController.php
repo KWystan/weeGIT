@@ -71,7 +71,7 @@ class UserController extends Controller
             'Message' =>  $request->input('message'),
         ]);
 
-        return view('user.sections.specific_display', compact('item'));
+        return redirect()->route('user.dashboard')->with('success', 'Claim submitted successfully!');
         
     }
 
