@@ -11,7 +11,7 @@
     <p><strong>TimeRequested:</strong> {{ $claim->ClaimTimestamp }}</p>
     <p style="display:inline-block"><strong>Status:</strong> {{ $claim->ClaimStatus }}</p>
     @if($claim->ClaimStatus === 'New')
-    <form method="POST" action="{{ route('admin.claims.updateStatusInProcess', ['id' => $claim->ClaimID]) }}" style="display:inline;">
+    <form method="POST" action="{{ route('admin.claims.updateStatusInProcess', ['id' => $claim->ClaimID]) }}" style="display:inline;" class="form">
         @csrf
         @method('PUT')
         <button type="submit">Receive Request</button>

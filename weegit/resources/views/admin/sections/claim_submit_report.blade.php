@@ -2,7 +2,7 @@
 
     @section('content')
     <a href="{{ url('/admin/reports/claim/items') }}" class="fas fa-arrow-left  mr-2"> back</a>
-    <form method="post" action="{{ route('admin.claims.submit', ['id' => $item->ItemID]) }}" enctype="multipart/form-data">
+    <form method="post" action="{{ route('admin.claims.submit', ['id' => $item->ItemID]) }}" enctype="multipart/form-data" class="form">
     @csrf
         <h1>Claim Request</h1>
         <p><strong>Claim ID:</strong> Generating...</p>

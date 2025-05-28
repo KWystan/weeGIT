@@ -179,6 +179,15 @@ class UserController extends Controller
         return view('user.sections.claim_details', compact('claim', 'item', 'user'));                     // Pass the claim, item, and user to the view
     }
 
+    public function deleteClaim($id)
+    {
+        $claim = Claim::findOrFail($id);
+
+        $claim->delete();
+
+        return redirect()->route('user.claims')->with('success', 'Claim deleted successfully!');
+    }
+
     public function logout()
     {
         auth()->logout();

@@ -11,6 +11,11 @@
     <p><strong>Area Found:</strong> {{ $item->Location }}</p>
     <p><strong>Status:</strong> {{ $claim->ClaimStatus }}</p>
     <p><strong>Proof of Ownership:</strong> {{ $claim->Message }}</p><br>
+    <form action="{{ route('user.claims.delete', $claim->ClaimID) }}" method="POST" class="form">
+    @csrf
+    @method('DELETE')
+    <button type="submit" class="bg-red-500 text-white px-4 py-2 rounded">Delete Claim</button>
+    </form>
 
     <p><strong>Item Image: </strong></p><br>
     <img src="{{ $item->Image1 }}" style="width: 300px; height: auto; border: 1px solid black" alt="">

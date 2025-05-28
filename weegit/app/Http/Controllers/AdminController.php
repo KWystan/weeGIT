@@ -50,6 +50,22 @@ class AdminController extends Controller
         return redirect()->route('admin.users')->with('success', 'User deleted successfully.');         // Redirect back with success message
     }
 
+    public function toggleUserType($id)
+    {
+        $user = User::findOrFail($id);
+
+        // Toggle between 'admin' and 'user'
+        $user->UserType = $user->UserType === 'admin' ? 'user' : 'admin';
+        $user->save();
+
+        // If the toggled user is the currently logged-in user, set a session flag
+        if (auth()->check() && auth()->user()->UserID === $user->UserID) {
+            session()->put('user_type_changed', true);
+        }
+
+        return redirect()->back()->with('success', 'User type updated successfully!');
+    }
+
     //======================================Items==================================================================================================================
     public function FetchAllItems()
     {

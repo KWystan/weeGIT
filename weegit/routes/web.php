@@ -36,6 +36,7 @@ Route::middleware('auth')->prefix('admin')->group(function () {
     Route::get('/users', [AdminController::class, 'FetchAllUsers'])->name('admin.users');
     Route::get('/users/{id}/details', [AdminController::class, 'showUserDetails'])->name('admin.users.show');
     Route::delete('/users/{user}', [AdminController::class, 'deleteUser'])->name('admin.users.delete');
+    Route::post('/users/{id}/toggle-type', [AdminController::class, 'toggleUserType'])->name('admin.users.toggleType');
 
     //Items
     Route::get('/items', [AdminController::class, 'FetchAllItems'])->name('admin.items');
@@ -81,6 +82,7 @@ Route::middleware('auth')->prefix('user')->group(function () {
     Route::get('/reports', [UserController::class, 'reports'])->name('user.listItems');
     Route::post('/reports/submit', [UserController::class, 'submitReport'])->name('user.list.submit');
     Route::get('/claims/{id}/details', [UserController::class, 'showClaimDetails'])->name('user.claims.details');
+    Route::delete('/claims/{id}/delete', [UserController::class, 'deleteClaim'])->name('user.claims.delete');
     Route::get('/logout/user', [UserController::class, 'logout'])->name('user.logout')->middleware('auth');
 });
 

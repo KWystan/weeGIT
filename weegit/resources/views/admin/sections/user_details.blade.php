@@ -33,9 +33,15 @@
             @endforeach
         </tbody>
     </table>
-    <form method="POST" action="{{ route('admin.users.delete', ['user' => $user->UserID]) }}">
+    <form method="POST" action="{{ route('admin.users.delete', ['user' => $user->UserID]) }}" class="form">
         @csrf
         @method('DELETE')
-        <button type="submit">Delete User</button>
+            <button type="submit">Delete User</button>
+    </form>
+    <form action="{{ route('admin.users.toggleType', $user->UserID) }}" method="POST">
+        @csrf
+        <button type="submit" class="bg-blue-500 text-white px-4 py-2 rounded">
+            {{ $user->UserType === 'admin' ? 'Demote to User' : 'Promote to Admin' }}
+        </button>
     </form>
 @endsection
