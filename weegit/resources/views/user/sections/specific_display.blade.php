@@ -5,7 +5,7 @@
         <a href="{{ url('/user/dashboard')}}" class="fas fa-arrow-left  mr-2"> back</a>
         <h1 class="text-xl font-bold">Found Items</h1>
     <section>
-     <form action="{{ route('user.claims.submit', ['id' => $item->ItemID]) }}" method="post">
+     <form action="{{ route('user.claims.submit', ['id' => $item->ItemID]) }}" method="post" class="form">
     <div>
         <img src="{{$item->Image2}}" alt="" class="h-48 object-cover">
     </div>
@@ -23,8 +23,6 @@
             </form>
            
         </div>
-
-
-        
+           
     </section>
 @endsection

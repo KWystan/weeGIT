@@ -18,7 +18,7 @@
     <img src="{{ $item->Image2 }}" style="width: 300px; height: auto; border: 1px solid black" alt="">
 
 
-    <form method="post" action="{{ route('admin.items.delete', ['item' => $item->ItemID]) }}">
+    <form method="post" action="{{ route('admin.items.delete', ['item' => $item->ItemID]) }}" class="form">
     @csrf
         @method('delete')
         <input type="submit" value="delete" >

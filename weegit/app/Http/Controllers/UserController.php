@@ -71,7 +71,7 @@ class UserController extends Controller
             'Message' =>  $request->input('message'),
         ]);
 
-        return view('user.sections.specific_display', compact('item'));
+        return redirect()->route('user.dashboard')->with('success', 'Claim submitted successfully!');
         
     }
 
@@ -177,6 +177,15 @@ class UserController extends Controller
         $item = $claim->item;                                                                              // Fetch the associated item using the relationship
         $user = $claim->user;                                                                              // Fetch the associated user using the relationship
         return view('user.sections.claim_details', compact('claim', 'item', 'user'));                     // Pass the claim, item, and user to the view
+    }
+
+    public function deleteClaim($id)
+    {
+        $claim = Claim::findOrFail($id);
+
+        $claim->delete();
+
+        return redirect()->route('user.claims')->with('success', 'Claim deleted successfully!');
     }
 
     public function logout()
