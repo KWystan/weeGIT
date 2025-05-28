@@ -1,0 +1,14 @@
+@foreach ($items as $item)
+    <a href="{{ route('user.dashboard.display', ['id' => $item->ItemID]) }}" class="block">
+        <div class="bg-white rounded-lg shadow-lg overflow-hidden transform hover:scale-105 hover:shadow-2xl transition-transform duration-300">
+            <img src="{{ $item->Image2 }}" alt="" class="w-full h-48 object-cover">
+            <div class="p-6 text-left">
+                <div class="card-title">{{ $item->ItemName }}</div>
+                <p class="text-gray-600 mt-2">{{ $item->Location }}</p>
+            </div>
+        </div>
+    </a>
+@endforeach
+@if($items->isEmpty())
+    <p class="text-gray-500">No items found.</p>
+@endif
