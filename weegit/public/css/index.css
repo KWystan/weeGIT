@@ -4,10 +4,13 @@
     padding: 0;
     box-sizing: border-box;
 }
-
 body {
-    font-family: 'Arial', sans-serif;
-    background-color: #f9f9f9;
+            font-family: 'Fustat', sans-serif !important;
+            background-color: #f9f9f9;
+        }
+        
+h1, h2, h3, h4, h5, h6, .font-freeman, .page-title {
+    font-family: 'Freeman', sans-serif !important;
 }
 
 .dashboard-container {

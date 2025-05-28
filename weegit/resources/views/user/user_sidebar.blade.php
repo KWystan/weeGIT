@@ -11,13 +11,7 @@
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 </head>
 
-<body class="font-fustat">
-    <div class="dashboard-container">
-    <!-- Sidebar -->
-    <div class="sidebar">
-        <div>
-
-<body class="bg-gray-100">
+<body class="bg-gray-100 font-fustat">
     <div class="dashboard-container flex">
 
         <!-- Sidebar -->
@@ -32,7 +26,8 @@
                 <!-- User Info -->
                 <div class="user-info font-semibold mb-6 px-2">
                    @auth
-            Welcome, {{ auth()->user()->FirstName ?? auth()->user()->Username ?? 'User' }} UserID {{ auth()->user()->UserID ?? auth()->user()->Username ?? 'User' }}
+            Welcome, {{ auth()->user()->FirstName ?? auth()->user()->Username ?? 'User' }} <br>
+            ID: {{ auth()->user()->UserID ?? auth()->user()->Username ?? 'User' }}
             @else
             Welcome, Guest!
         @endauth
@@ -46,11 +41,11 @@
                     <a href="{{ route('user.inbox') }}" class="flex items-center gap-3 px-4 py-2 hover:bg-[#13807e] rounded-full">
                         <i class="fas fa-inbox"></i> Inbox
                     </a>
+                     <a href="{{ route('user.claims') }}" class="flex items-center gap-3 px-4 py-2 hover:bg-[#13807e] rounded-full">
+                        <i class="fas fa-clipboard-check"></i> Claims
+                    </a>
                     <a href="{{ route('user.listItems') }}" class="flex items-center gap-3 px-4 py-2 hover:bg-[#13807e] rounded-full">
                         <i class="fas fa-list"></i> List an Items
-                    </a>
-                    <a href="{{ route('user.claims') }}" class="flex items-center gap-3 px-4 py-2 hover:bg-[#13807e] rounded-full">
-                        <i class="fas fa-clipboard-check"></i> Claims
                     </a>
                     <a href="{{ route('user.aboutus') }}" class="flex items-center gap-3 px-4 py-2 hover:bg-[#13807e] rounded-full">
                         <i class="fas fa-info-circle"></i> About Us
