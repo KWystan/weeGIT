@@ -57,8 +57,8 @@
         </div>
 
         <div class="md:col-span-2 flex justify-end mt-4">
-            <button type="submit"
-                class="bg-[#0F9E99] hover:bg-[#127e7d] text-black font-medium px-6 py-2 rounded transition duration-200">
+            <button style="background-color: #0F9E99;" type="submit"
+                class="bg-[#0F9E99] hover:bg-[#127e7d] text-white font-medium px-6 py-2 rounded transition duration-200">
                 Submit Claim
             </button>
         </div>

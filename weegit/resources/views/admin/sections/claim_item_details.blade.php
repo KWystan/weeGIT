@@ -35,10 +35,10 @@
             </div>
         </div>
 
-        <form method="POST" action="{{ route('admin.claims.form', ['id' => $item->ItemID]) }}" class="mt-6">
+        <form class="md:col-span-2 flex justify-end" method="POST" action="{{ route('admin.claims.form', ['id' => $item->ItemID]) }}" class="mt-6">
             @csrf
-            <button type="submit"
-                class="bg-[#0F9E99] hover:bg-[#127e7d] text-black font-medium px-6 py-2 rounded transition duration-200">
+            <button style="background-color: #0F9E99;" type="submit"
+                class="bg-[#0F9E99] hover:bg-[#127e7d] text-white font-medium px-6 py-2 rounded transition duration-200">
                 Request Claim
             </button>
         </form>
