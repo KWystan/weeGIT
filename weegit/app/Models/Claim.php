@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class Claim extends Model
 {
-    protected $table = 'claim';    // Specify the table name
+    protected $table = 'claimwgt';    // Specify the table name
 
     protected $primaryKey = 'ClaimID';     // Specify the primary key
 

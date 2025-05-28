@@ -1,6 +1,5 @@
 <?php
 
-
 namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
@@ -11,64 +10,11 @@ use App\Models\User;
 
 class AuthController extends Controller
 {
-    // Step 1: Validate first name, last name, email
-    public function signupStepOne(Request $request)
+    public function showLoginForm()
     {
-        $validator = Validator::make($request->all(), [
-            'FirstName' => 'required|string|max:100',
-            'LastName'  => 'required|string|max:100',
-            'Email'     => 'required|email|max:100',
-        ]);
-
-        if ($validator->fails()) {
-            return response()->json(['errors' => $validator->errors()], 422);
-        }
-
-        // Optionally, check if email already exists
-        // if (User::where('Email', $request->Email)->exists()) {
-        //     return response()->json(['errors' => ['Email' => ['Email already registered.']]], 422);
-        // }
-
-        return response()->json(['success' => true]);
+        return view('auth.login');
     }
 
-    // Step 2: Validate username, password, confirm password, and create user
-    public function signupStepTwo(Request $request)
-    {
-        $validator = Validator::make($request->all(), [
-            'FirstName'        => 'required|string|max:100',
-            'LastName'         => 'required|string|max:100',
-            'Email'            => 'required|email|max:100|unique:userswgt,Email',
-            'Username'         => 'required|string|max:50|unique:userswgt,Username',
-            'Password'         => 'required|string|min:8',
-            'ConfirmPassword'  => 'required|same:Password',
-        ]);
-
-        if ($validator->fails()) {
-            return response()->json(['errors' => $validator->errors()], 422);
-        }
-
-        // Generate a unique UserID (10-character string)
-        do {
-            $userId = strtoupper(bin2hex(random_bytes(5)));
-        } while (User::where('UserID', $userId)->exists());
-
-        $user = User::create([
-            'UserID'      => $userId,
-            'FirstName'   => $request->FirstName,
-            'LastName'    => $request->LastName,
-            'Email'       => $request->Email,
-            'Username'    => $request->Username,
-            'Password'    => Hash::make($request->Password),
-            'UserType'    => 'user',
-            'CreatedAt'   => now(),
-            // 'ContactNumber' => null, // optional
-        ]);
-
-        return response()->json(['success' => true]);
-    }
-
-    // Login
     public function login(Request $request)
     {
         $validator = Validator::make($request->all(), [
@@ -77,18 +23,37 @@ class AuthController extends Controller
         ]);
 
         if ($validator->fails()) {
-            return response()->json(['errors' => $validator->errors()], 422);
+            return redirect()->back()->withErrors($validator)->withInput();
         }
 
         $user = User::where('Username', $request->Username)->first();
 
         if (!$user || !Hash::check($request->Password, $user->Password)) {
-            return response()->json(['errors' => ['Password' => ['Invalid username or password.']]], 401);
+            return redirect()->back()->withErrors(['Password' => 'Invalid username or password.']);
         }
 
-        return response()->json([
-            'success' => true,
-            'UserType' => $user->UserType,
-        ]);
+        // Redirect based on user type
+        if ($user->UserType === 'admin') {
+            return redirect()->route('admin.dashboard');
+        } else {
+            return redirect()->route('user.dashboard');
+        }
+    }
+
+    public function showForgotPasswordForm()
+    {
+        return view('auth.forgot-password');
+    }
+
+    public function sendResetLink(Request $request)
+    {
+        $request->validate(['email' => 'required|email']);
+
+        // Send reset link logic
+        $status = Password::sendResetLink($request->only('email'));
+
+        return $status === Password::RESET_LINK_SENT
+            ? back()->with(['success' => 'Reset link sent to your email.'])
+            : back()->withErrors(['email' => 'Failed to send reset link.']);
     }
 }

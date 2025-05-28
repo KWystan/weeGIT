@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class Item extends Model
 {
-    protected $table = 'items';    // Specify the table name (optional if it matches the plural of the model name)
+    protected $table = 'itemswgt';    // Specify the table name (optional if it matches the plural of the model name)
 
     protected $primaryKey = 'ItemID';    // Specify the primary key
 

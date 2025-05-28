@@ -1,5 +1,4 @@
 <?php
-
 namespace App\Models;
 
 use Illuminate\Foundation\Auth\User as Authenticatable;
@@ -7,17 +6,14 @@ use Illuminate\Notifications\Notifiable;
 use Illuminate\Auth\Passwords\CanResetPassword;
 use Illuminate\Contracts\Auth\CanResetPassword as CanResetPasswordContract;
 
-class User extends Authenticatable
+class User extends Authenticatable implements CanResetPasswordContract
 {
-    protected $table = 'users';    // Specify the table name (optional if it matches the plural of the model name)
+    use Notifiable, CanResetPassword;
 
-    protected $primaryKey = 'UserID';    // Specify the primary key
-
-    public $incrementing = false;    // Disable auto-incrementing (since UserID is not an integer)
-
-    protected $keyType = 'string';    // Specify the primary key type
-
-    public $timestamps = false;    // Disable default timestamps (created_at, updated_at)
+    protected $table = 'userswgt';
+    protected $primaryKey = 'UserID';
+    public $incrementing = false;
+    public $timestamps = false;
 
     protected $fillable = [    // Specify fillable fields for mass assignment
         'UserID',
@@ -31,24 +27,30 @@ class User extends Authenticatable
         'CreatedAt',
     ];
 
-    protected $hidden = [    // If you want to use Laravel's built-in authentication, specify the password column
+    protected $hidden = [
         'Password',
     ];
 
-    public function getAuthPassword()    // If you want to use Laravel's built-in authentication, map the password column
+    public function getAuthPassword()
     {
         return $this->Password;
     }
 
-        // Accessor for lowercase 'email'
-        public function getEmailAttribute()
-        {
-            return $this->attributes['Email'];
-        }
+    // Accessor for lowercase 'email'
+    public function getEmailAttribute()
+    {
+        return $this->attributes['Email'];
+    }
+
+    // For password reset notifications
+    public function getEmailForPasswordReset()
+    {
+        return $this->email; // use the accessor, not $this->Email
+    }
     
-        // For password reset notifications
-        public function getEmailForPasswordReset()
-        {
-            return $this->email; // use the accessor, not $this->Email
-        }
+    // Relationship: User has many Claims
+    public function claims()
+    {
+        return $this->hasMany(Claim::class, 'UserID', 'UserID');
+    }
 }

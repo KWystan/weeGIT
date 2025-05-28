@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class Message extends Model
 {
-    protected $table = 'message';            // Table name
+    protected $table = 'messageswgt';            // Table name
     protected $primaryKey = 'MessageID';     // Primary key
 
     public $incrementing = false;             // MessageID is a string, so disable auto-increment
