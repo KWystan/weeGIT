@@ -242,7 +242,6 @@ class AdminController extends Controller
             'images.*' => 'image|mimes:jpeg,png,jpg,gif|max:2048',
         ]);
 
-        // $newItemID = $this->incrementID(Item::class, 'ItemID', 'ITM');
         $newItemID = $this->generateCustomID('ITM', \App\Models\Item::class, 'ItemID');
 
         // Cloudinary setup
@@ -278,13 +277,13 @@ class AdminController extends Controller
             return $result['secure_url'] ?? null;
         }
     
-        $images = $request->file('images', []);                                                                  // Upload images (if provided)
+        $images = $request->file('images', []);                                                                
         $image1_url = isset($images[0]) ? uploadToCloudinary($images[0], $cloudName, $uploadPreset) : null;
         $image2_url = isset($images[1]) ? uploadToCloudinary($images[1], $cloudName, $uploadPreset) : null;
     
         Item::create([
             'ItemID'     => $newItemID,
-            'UserID'     => null,
+            'FounderUserID'=> auth()->user()->UserID,
             'FounderName'=> $request->input('found_by'),
             'ItemName'   => $request->input('item_name'),
             'Description'=> $request->input('description') ?? 'NO DESCRIPTION',
@@ -307,7 +306,7 @@ class AdminController extends Controller
 
     public function showItemReport($id) {
         $item = Item::findOrFail($id);     
-        $founder = User::where('UserID', $item->FounderUserID)->first(); // Fetch the founder user using the stored FounderUserID in the item record
+        $founder = User::where('UserID', $item->FounderUserID)->first();
         return view('admin.sections.claim_item_details', compact('item', 'founder'));
     }
 
@@ -326,12 +325,9 @@ class AdminController extends Controller
     
 
     public function submitClaimReport(Request $request, $id) {
-    //    $newClaimID = $this->incrementID(Claim::class, 'ClaimID', 'CLM');    
         $newClaimID = $this->generateCustomID('CLM', \App\Models\Claim::class, 'ClaimID');
-       $adminUserID = auth()->user()->UserID;
+        $adminUserID = auth()->user()->UserID;
 
-    
-        // Create the claim
         Claim::create([
             'ClaimID' => $newClaimID,
             'ItemID' => $id,
@@ -342,7 +338,6 @@ class AdminController extends Controller
             'ClaimerName' => $request->input('claimer_name'),
         ]);
     
-        // Update item status
         Item::where('ItemID', $id)->update(['Status' => 'Claimed']);
     
         return redirect()->route('admin.claims.show', ['id' => $newClaimID])->with('success', 'Claim submitted successfully.');
