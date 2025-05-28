@@ -47,7 +47,7 @@
                         <i class="fas fa-inbox"></i> Inbox
                     </a>
                     <a href="{{ route('user.listItems') }}" class="flex items-center gap-3 px-4 py-2 hover:bg-[#13807e] rounded-full">
-                        <i class="fas fa-list"></i> Listed Items
+                        <i class="fas fa-list"></i> List an Items
                     </a>
                     <a href="{{ route('user.claims') }}" class="flex items-center gap-3 px-4 py-2 hover:bg-[#13807e] rounded-full">
                         <i class="fas fa-clipboard-check"></i> Claims

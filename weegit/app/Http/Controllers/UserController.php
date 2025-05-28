@@ -197,6 +197,18 @@ class UserController extends Controller
         return redirect()->route('login');
     }
     
+
+    public function search(Request $request)
+{
+    $keyword = $request->input('keyword');
+
+    $items = Item::where('ItemName', 'LIKE', "%{$keyword}%")
+                ->orWhere('Location', 'LIKE', "%{$keyword}%")
+                ->get();
+
+    return view('user.sections.search_results', compact('items'));
+}
+
 }
 
 
