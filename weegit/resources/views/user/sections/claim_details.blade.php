@@ -19,7 +19,7 @@
         <p class="md:col-span-2"><span class="font-semibold">Proof of Ownership:</span> {{ $claim->Message }}</p>
     </div>
 
-    <form action="{{ route('user.claims.delete', $claim->ClaimID) }}" method="POST" class="mb-6">
+    <form action="{{ route('user.claims.delete', $claim->ClaimID) }}" method="POST" class="mb-6 form">
         @csrf
         @method('DELETE')
         <button type="submit" class="bg-red-500 hover:bg-red-600 text-white px-5 py-2 rounded-lg">

@@ -28,8 +28,9 @@
                 <label for="message" class="block mt-4 font-medium">Proof of Ownership:</label>
                 <textarea name="message" required class="border border-gray-300 rounded w-full p-2 mt-1" placeholder="Enter description or details to prove ownership..."></textarea>
 
-                 <button type="submit" class="mt-4 bg-blue-500 hover:bg-blue-700 text-white px-4 py-2 rounded-lg">
-                    Send Claim Request
+            <button style="background-color: #0F9E99;" type="submit"
+                class="bg-[#0F9E99] hover:bg-[#127e7d] text-white font-medium px-6 py-2 rounded transition duration-200">
+                Send Claim Request
             </button>
 
             </div>
