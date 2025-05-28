@@ -5,7 +5,7 @@ use App\Models\User;
 use App\Models\Item;
 use App\Models\Claim;
 use App\Models\Message;
-
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Http\Request;
 
 class AdminController extends Controller
@@ -130,7 +130,7 @@ class AdminController extends Controller
         
         Message::create([
             'MessageID' => $this->incrementID(Message::class, 'MessageID'),
-            'UserID' => 'USER00008', // Admin sender (hardcoded for now)
+            'UserID' => auth()->user()->UserID,
             'ReceiverUserID' => $claim->UserID,
             'MessageContent' => "Your claim for item {$claim->item->ItemName} is now being processed.",
             'TimeStamp' => now(),
@@ -154,7 +154,7 @@ class AdminController extends Controller
         
         Message::create([
             'MessageID' => $this->incrementID(Message::class, 'MessageID'),
-            'UserID' => 'USER00008', // Admin sender (hardcoded for now)
+            'UserID' => auth()->user()->UserID,
             'ReceiverUserID' => $claim->UserID,
             'MessageContent' => "Your claim for item {$claim->item->ItemName} has been marked as Claimed. Please visit the admin office if you haven't received it.",
             'TimeStamp' => now(),
@@ -172,7 +172,7 @@ class AdminController extends Controller
         
         Message::create([
             'MessageID' => $this->incrementID(Message::class, 'MessageID'),
-            'UserID' => 'USER00008', // Admin sender (hardcoded for now)
+            'UserID' => auth()->user()->UserID,
             'ReceiverUserID' => $claim->UserID,
             'MessageContent' => "Unfortunately, your claim for item {$claim->item->ItemName} has been rejected. Please contact support for details.",
             'TimeStamp' => now(),
@@ -310,7 +310,8 @@ class AdminController extends Controller
 
     public function submitClaimReport(Request $request, $id) {
        $newClaimID = $this->incrementID(Claim::class, 'ClaimID');    
-        $adminUserID = 'USER00008';
+       $adminUserID = auth()->user()->UserID;
+
     
         // Create the claim
         Claim::create([
@@ -327,6 +328,15 @@ class AdminController extends Controller
         Item::where('ItemID', $id)->update(['Status' => 'Claimed']);
     
         return redirect()->route('admin.claims.show', ['id' => $newClaimID])->with('success', 'Claim submitted successfully.');
+    }
+
+    public function logout()
+    {
+        auth()->logout();
+        session()->invalidate();
+        session()->regenerateToken();
+    
+        return redirect()->route('login');
     }
     
     

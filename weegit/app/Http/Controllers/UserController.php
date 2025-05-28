@@ -5,8 +5,7 @@ use App\Models\User;
 use App\Models\Item;
 use App\Models\Claim;   
 use App\Models\Message;   
-
-
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Http\Request;
 
 class UserController extends Controller
@@ -19,8 +18,8 @@ class UserController extends Controller
 
     public function inbox()
     {
-        $loggedInUsername = 'bitalac123'; // Simulate logged-in user
-        $user = User::where('Username', $loggedInUsername)->first();
+        $loggedInUsername = auth()->user()->UserID;
+        $user = User::where('UserID', $loggedInUsername)->first();
     
         $messages = Message::where('ReceiverUserID', $user->UserID)
                            ->orderBy('TimeStamp', 'desc')
@@ -31,10 +30,9 @@ class UserController extends Controller
 
     public function claims()
     {
-        $loggedInUser = 'bitalac123'; // logged in username
+        $loggedInUser = auth()->user()->UserID; // logged in username
     
-        $user = User::where('Username', $loggedInUser)->first();
-        $claims = Claim::where('UserID', $user->UserID)->get();
+        $claims = Claim::where('UserID', $loggedInUser)->get();
         $items = Item::whereIn('ItemID', $claims->pluck('ItemID'))->get();
     
         return view('user.sections.claims', compact('claims', 'items'));
@@ -51,8 +49,8 @@ class UserController extends Controller
 
     public function submitClaim(Request $request, $id)
     {
-        $loggeduser = 'bitalac123'; //sample logged in
-        $user = User::where('Username', $loggeduser)->first();
+        $loggeduser = auth()->user()->UserID;
+        $user = User::where('UserID', $loggeduser)->first();
                                                              
 
         $item = Item::findOrFail($id);
@@ -174,7 +172,14 @@ class UserController extends Controller
         return view('user.sections.claim_details', compact('claim', 'item', 'user'));                     // Pass the claim, item, and user to the view
     }
 
-
+    public function logout()
+    {
+        auth()->logout();
+        session()->invalidate();
+        session()->regenerateToken();
+    
+        return redirect()->route('login');
+    }
     
 }
 

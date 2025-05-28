@@ -8,6 +8,13 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
+<div class="user-info" style="padding: 10px; font-weight: bold; color: black;">
+    @auth
+        Logged in user, {{ auth()->user()->FirstName ?? auth()->user()->Username ?? 'User' }}!
+    @else
+        Welcome, Guest!
+    @endauth
+</div>
     <div class="dashboard-container">
         <!-- Sidebar -->
         <aside class="sidebar">
@@ -22,7 +29,7 @@
                 <a href="{{ route('admin.claims') }}"><i class="fa-solid fa-clipboard-check"></i> Claims</a>
                 <a href="{{ route('admin.reports') }}"><i class="fa-solid fa-chart-pie"></i> Reports</a>
             </nav>
-            <a href="#" class="logout"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
+            <a href="{{ route('admin.logout') }}" class="logout"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
         </aside>
 
         <!-- Main Content -->
