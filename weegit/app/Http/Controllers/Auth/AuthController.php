@@ -55,8 +55,8 @@ class AuthController extends Controller
     public function signupStepOne(Request $request)
     {
         $request->validate([
-            'FirstName' => 'required|string|max:100',
-            'LastName'  => 'required|string|max:100',
+            'FirstName' => 'required|string|max:50',
+            'LastName'  => 'required|string|max:50',
             'ContactNumber' => 'required|string|max:20',
             'Email' => 'required|email|ends_with:@wvsu.edu.ph|unique:userswgt,Email',
         ]);
@@ -93,8 +93,8 @@ class AuthController extends Controller
     public function signupStepTwo(Request $request)
     {
         $request->validate([
-            'Username'         => 'required|string|max:50|unique:userswgt,Username',
-            'Password'         => 'required|string|min:8',
+            'Username' => 'required|string|max:30|unique:userswgt,Username|regex:/^[a-zA-Z0-9.]+$/',
+            'Password' => 'required|string|min:8|max:20|regex:/^(?=.*[.?!@])[A-Za-z\d.?!@]{8,20}$/',
             'ConfirmPassword'  => 'required|same:Password',
         ]);
     
