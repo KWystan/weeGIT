@@ -9,16 +9,16 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
-<div class="user-info" style="padding: 10px; font-weight: bold; color: black;">
-    @auth
-        Welcome, {{ auth()->user()->FirstName ?? auth()->user()->Username ?? 'User' }} UserID {{ auth()->user()->UserID ?? auth()->user()->Username ?? 'User' }}
-    @else
-        Welcome, Guest!
-    @endauth
-</div>
     <div class="dashboard-container">
     <!-- Sidebar -->
     <div class="sidebar">
+        <div class="user-info" style="padding: 10px; font-weight: bold; color: black;">
+        @auth
+            Welcome, {{ auth()->user()->FirstName ?? auth()->user()->Username ?? 'User' }} UserID {{ auth()->user()->UserID ?? auth()->user()->Username ?? 'User' }}
+            @else
+            Welcome, Guest!
+        @endauth
+        </div>
         <div>
             <!-- Logo -->
             <div class="logo">
