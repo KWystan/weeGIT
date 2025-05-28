@@ -33,10 +33,10 @@ Route::middleware('auth')->prefix('admin')->group(function () {
     Route::get('/dashboard', fn() => auth()->user()->UserType === 'admin' ? app()->make(AdminController::class)->dashboard() : abort(403))->name('admin.dashboard');
     Route::get('/users', fn() => auth()->user()->UserType === 'admin' ? app()->make(AdminController::class)->FetchAllUsers() : abort(403))->name('admin.users');
     Route::get('/users/{id}/details', fn($id) => auth()->user()->UserType === 'admin' ? app()->make(AdminController::class)->showUserDetails($id) : abort(403))->name('admin.users.show');
-    Route::delete('/users/{user}', fn($user) => auth()->user()->UserType === 'admin' ? app()->make(AdminController::class)->deleteUser($user) : abort(403))->name('admin.users.delete');
+    Route::delete('/users/{user}', [AdminController::class, 'deleteUser'])->name('admin.users.delete');  
     Route::get('/items', fn() => auth()->user()->UserType === 'admin' ? app()->make(AdminController::class)->FetchAllItems() : abort(403))->name('admin.items');
     Route::get('/items/{id}/details', fn($id) => auth()->user()->UserType === 'admin' ? app()->make(AdminController::class)->showItem($id) : abort(403))->name('admin.items.show');
-    Route::delete('/details/{item}', fn($item) => auth()->user()->UserType === 'admin' ? app()->make(AdminController::class)->deleteItem($item) : abort(403))->name('admin.items.delete');
+    Route::delete('/details/{item}', [AdminController::class, 'deleteItem'])->name('admin.items.delete');
     Route::get('items/details/{item}/claims', fn($item) => auth()->user()->UserType === 'admin' ? app()->make(AdminController::class)->showItemClaims($item) : abort(403))->name('admin.items.claims');
     Route::get('/items/{keyword}', fn($keyword) => auth()->user()->UserType === 'admin' ? app()->make(AdminController::class)->searchItems($keyword) : abort(403))->name('admin.items.search');
     Route::get('/claims', fn() => auth()->user()->UserType === 'admin' ? app()->make(AdminController::class)->FetchAllClaims() : abort(403))->name('admin.claims');
@@ -50,11 +50,11 @@ Route::middleware('auth')->prefix('admin')->group(function () {
     Route::put('/claims/{id}/details/rejected', fn($id) => auth()->user()->UserType === 'admin' ? app()->make(AdminController::class)->updateStatusRejected($id) : abort(403))->name('admin.claims.updateStatusRejected');
     Route::get('/reports', fn() => auth()->user()->UserType === 'admin' ? app()->make(AdminController::class)->reports() : abort(403))->name('admin.reports');
     Route::get('report/found', fn() => auth()->user()->UserType === 'admin' ? app()->make(AdminController::class)->reportFound() : abort(403))->name('admin.reports.found');
-    Route::post('/reports/found/submit', fn() => auth()->user()->UserType === 'admin' ? app()->make(AdminController::class)->submitReport() : abort(403))->name('admin.reports.submit');
+    Route::post('/reports/found/submit', [AdminController::class, 'submitReport'])->name('admin.reports.submit');
     Route::get('/reports/claim/items', fn() => auth()->user()->UserType === 'admin' ? app()->make(AdminController::class)->displayItems() : abort(403))->name('admin.reports.items');
     Route::get('/reports/claim/items/{id}/report', fn($id) => auth()->user()->UserType === 'admin' ? app()->make(AdminController::class)->showItemReport($id) : abort(403))->name('admin.reports.items.show');
     Route::post('/report/claims/items/{id}/report/form', fn($id) => auth()->user()->UserType === 'admin' ? app()->make(AdminController::class)->showClaimReport($id) : abort(403))->name('admin.claims.form');
-    Route::post('/reports/claim/items/{id}/submit', fn($id) => auth()->user()->UserType === 'admin' ? app()->make(AdminController::class)->submitClaimReport($id) : abort(403))->name('admin.claims.submit');
+    Route::post('/reports/claim/items/{id}/submit', [AdminController::class, 'submitClaimReport'])->name('admin.claims.submit');
     Route::get('/logout/admin', fn() => auth()->user()->UserType === 'admin' ? app()->make(AdminController::class)->logout() : abort(403))->name('admin.logout');
     Route::post('/admin/users/{id}/toggle-type', [AdminController::class, 'toggleUserType'])->name('admin.users.toggleType');
 });
