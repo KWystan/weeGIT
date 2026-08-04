@@ -1,0 +1,12 @@
+@import url('https://fonts.googleapis.com/css2?family=Freeman:wght@400;700&family=Fustat:wght@400;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  font-family: 'Fustat', sans-serif;
+}
+.heading {
+  font-family: 'Freeman', sans-serif;
+}
