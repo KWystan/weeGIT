@@ -51,7 +51,7 @@ Classic Laravel MVC backend + **Inertia + React (Tailwind v3) frontend**. Contro
 ### Domain logic
 - Claim status transitions in `AdminController` (`updateStatusInProcess`, `updateStatusClaimed`, `updateStatusRejected`) each **auto-create a `Message`** to the claimer; `updateStatusClaimed` also flips the item to `Claimed`.
 - IDs are generated (`PREFIX + 7 digits`, e.g. `USR1234567`) by a `generateCustomID(string $prefix, $model, string $column)` helper **duplicated verbatim** in `AuthController`, `UserController`, and `AdminController`.
-- Cloudinary image upload (`uploadToCloudinary()` in `UserController::submitReport` / `AdminController::submitReport`) uses **hardcoded credentials** (`cloudName = 'dfdgeumkz'`, `uploadPreset = 'weegit_images'`) via cURL — not in `.env`/config.
+- Cloudinary image upload goes through the shared `App\Services\CloudinaryService`, configured from `CLOUDINARY_URL` via `config('services.cloudinary.url')` (real value only in gitignored `.env`, blank in `.env.example`). Both `UserController::submitReport` and `AdminController::submitReport` call `$this->cloudinary->upload($file->getRealPath())` and store the returned `secure_url` (or `null` on failure — item still created, `Log::warning` emitted).
 
 ## Known gotchas
 
@@ -66,5 +66,5 @@ Classic Laravel MVC backend + **Inertia + React (Tailwind v3) frontend**. Contro
 - PHP ^8.2 / Laravel 12. Frontend: React 18 + Inertia + Tailwind v3 (PostCSS build, brand teal `#009688` / `#0F9E99`, fonts Freeman + Fustat).
 - When creating records, follow the existing `generateCustomID` + `$fillable` patterns rather than introducing auto-increment IDs.
 - Validation is done inline via `$request->validate(...)`; feedback flashes back via `->withErrors([...])` / `->with('success', ...)`, shared as the `flash` Inertia prop by `HandleInertiaRequests` and rendered by `Flash.jsx` (SweetAlert2 toast). Destructive/status actions use `Confirm.jsx`.
-- File uploads (item images) use Inertia `useForm` with a `files` array; the controllers upload to Cloudinary via cURL with hardcoded credentials (`cloudName = 'dfdgeumkz'`, `uploadPreset = 'weegit_images'`).
+- File uploads (item images) use Inertia `useForm` with a `files` array; the controllers upload via `App\Services\CloudinaryService` (signed, official `cloudinary/cloudinary_php` v3 SDK, URL from `config('services.cloudinary.url')`). No hardcoded credentials in source.
 - The admin UI intentionally does **not** display users' plaintext passwords.

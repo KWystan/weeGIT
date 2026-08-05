@@ -1,0 +1,116 @@
+-- ============================================================================
+-- weeGIT — WVSU Lost-and-Found — Supabase Postgres schema
+-- Project ref  : fjdfzbqpniixwiyrlbxq
+-- Database     : postgres   (schema: public)
+-- Run in: Supabase Dashboard → SQL Editor → paste → Run.  Safe to re-run.
+--
+-- SOURCE OF TRUTH for Supabase. DO NOT run `php artisan migrate` here —
+-- the repo migrations create the wrong tables (users/items/claim/message)
+-- and the app never reads them.
+--
+-- Identifier casing is load-bearing: Eloquent's Postgres grammar double-quotes
+-- every identifier verbatim (select "UserID" from "userswgt" where "Username" = ?),
+-- and Postgres folds UNQUOTED identifiers to lowercase. So every table/column is
+-- created double-quoted with exact PascalCase below. Unquoted DDL would make
+-- every Eloquent query fail with "column ... does not exist".
+-- ============================================================================
+
+SET search_path TO public;
+
+-- ---------------------------------------------------------------------------
+-- 1) userswgt
+-- ---------------------------------------------------------------------------
+CREATE TABLE IF NOT EXISTS "userswgt" (
+    "UserID"        varchar(10)  PRIMARY KEY,
+    "Username"      varchar(50)  NOT NULL,
+    "Password"      varchar(255) NOT NULL,          -- bcrypt hash (60 chars), NOT the migration's varchar(32)
+    "FirstName"     varchar(50)  NOT NULL,
+    "LastName"      varchar(50)  NOT NULL,
+    "ContactNumber" varchar(20)  NULL,
+    "Email"         varchar(100) NULL,
+    "UserType"      varchar(20)  NULL,              -- 'admin' | 'user'
+    "CreatedAt"     timestamp    NOT NULL
+);
+
+CREATE UNIQUE INDEX IF NOT EXISTS "userswgt_username_unique" ON "userswgt" ("Username");
+CREATE UNIQUE INDEX IF NOT EXISTS "userswgt_email_unique"    ON "userswgt" ("Email");
+
+-- ---------------------------------------------------------------------------
+-- 2) itemswgt
+-- ---------------------------------------------------------------------------
+CREATE TABLE IF NOT EXISTS "itemswgt" (
+    "ItemID"        varchar(10)  PRIMARY KEY,
+    "FounderUserID" varchar(10)  NULL,              -- FK → userswgt.UserID (logical)
+    "FounderName"   varchar(100) NOT NULL,
+    "ItemName"      varchar(100) NOT NULL,
+    "Description"   text         NULL,
+    "Category"      varchar(50)  NULL,
+    "Date"          date         NULL,
+    "Location"      varchar(150) NULL,
+    "Status"        varchar(20)  NOT NULL DEFAULT 'Unclaimed',
+    "Type"          varchar(20)  NULL,
+    "Image1"        text         NULL,
+    "Image2"        text         NULL,
+    CONSTRAINT "itemswgt_founderuserid_fk"
+        FOREIGN KEY ("FounderUserID") REFERENCES "userswgt" ("UserID") ON DELETE SET NULL
+);
+
+CREATE INDEX IF NOT EXISTS "itemswgt_status_index"   ON "itemswgt" ("Status");
+CREATE INDEX IF NOT EXISTS "itemswgt_itemname_index" ON "itemswgt" ("ItemName");
+CREATE INDEX IF NOT EXISTS "itemswgt_location_index" ON "itemswgt" ("Location");
+
+-- ---------------------------------------------------------------------------
+-- 3) claimwgt
+-- ---------------------------------------------------------------------------
+CREATE TABLE IF NOT EXISTS "claimwgt" (
+    "ClaimID"        varchar(10)  PRIMARY KEY,
+    "ItemID"         varchar(10)  NOT NULL,
+    "UserID"         varchar(10)  NOT NULL,
+    "ClaimDate"      date         NOT NULL,
+    "ClaimTimestamp" timestamp    NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "ClaimStatus"    varchar(20)  NOT NULL DEFAULT 'New',   -- New / In Process / Claimed / Rejected
+    "ClaimerName"    varchar(100) NULL,
+    "Message"        text         NULL,
+    CONSTRAINT "claimwgt_itemid_fk"
+        FOREIGN KEY ("ItemID") REFERENCES "itemswgt" ("ItemID") ON DELETE CASCADE,
+    CONSTRAINT "claimwgt_userid_fk"
+        FOREIGN KEY ("UserID") REFERENCES "userswgt" ("UserID") ON DELETE CASCADE
+);
+
+CREATE INDEX IF NOT EXISTS "claimwgt_claimstatus_index" ON "claimwgt" ("ClaimStatus");
+CREATE INDEX IF NOT EXISTS "claimwgt_userid_index"      ON "claimwgt" ("UserID");
+CREATE INDEX IF NOT EXISTS "claimwgt_itemid_index"      ON "claimwgt" ("ItemID");
+
+-- ---------------------------------------------------------------------------
+-- 4) messageswgt
+-- ---------------------------------------------------------------------------
+CREATE TABLE IF NOT EXISTS "messageswgt" (
+    "MessageID"      varchar(10)  PRIMARY KEY,
+    "UserID"         varchar(10)  NOT NULL,          -- sender
+    "ReceiverUserID" varchar(10)  NOT NULL,
+    "MessageContent" text         NOT NULL,
+    "TimeStamp"      timestamp    NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "ClaimID"        varchar(10)  NULL,              -- FK → claimwgt.ClaimID
+    CONSTRAINT "messageswgt_userid_fk"
+        FOREIGN KEY ("UserID")         REFERENCES "userswgt" ("UserID") ON DELETE CASCADE,
+    CONSTRAINT "messageswgt_receiveruserid_fk"
+        FOREIGN KEY ("ReceiverUserID") REFERENCES "userswgt" ("UserID") ON DELETE CASCADE,
+    CONSTRAINT "messageswgt_claimid_fk"
+        FOREIGN KEY ("ClaimID")        REFERENCES "claimwgt" ("ClaimID") ON DELETE CASCADE
+);
+
+CREATE INDEX IF NOT EXISTS "messageswgt_receiveruserid_index" ON "messageswgt" ("ReceiverUserID");
+CREATE INDEX IF NOT EXISTS "messageswgt_userid_index"         ON "messageswgt" ("UserID");
+CREATE INDEX IF NOT EXISTS "messageswgt_claimid_index"        ON "messageswgt" ("ClaimID");
+CREATE INDEX IF NOT EXISTS "messageswgt_timestamp_index"      ON "messageswgt" ("TimeStamp");
+
+-- ---------------------------------------------------------------------------
+-- 5) Seed users  (password for BOTH is: password123)
+-- Hashes generated with PHP password_hash() cost 12 (matches BCRYPT_ROUNDS=12).
+-- ---------------------------------------------------------------------------
+INSERT INTO "userswgt"
+    ("UserID", "Username", "Password", "FirstName", "LastName", "ContactNumber", "Email", "UserType", "CreatedAt")
+VALUES
+    ('USR0000001', 'admin',    '$2y$12$JHOZ39ELBsOr5rAA5kMTGOzZo.R4BOyDIZXwiLYB2XpsCubk.65XS', 'Admin', 'User', NULL, NULL, 'admin', CURRENT_TIMESTAMP),
+    ('USR0000002', 'testuser', '$2y$12$4tqlojv9nWp5t2BPEXawzeno3uLunLir8TBP3687zFvSFByIuP02C', 'Test',  'User', NULL, NULL, 'user',  CURRENT_TIMESTAMP)
+ON CONFLICT ("UserID") DO NOTHING;

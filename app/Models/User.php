@@ -13,6 +13,7 @@ class User extends Authenticatable implements CanResetPasswordContract
     protected $table = 'userswgt';
     protected $primaryKey = 'UserID';
     public $incrementing = false;
+    protected $keyType = 'string';
     public $timestamps = false;
 
     protected $fillable = [    // Specify fillable fields for mass assignment
